@@ -133,6 +133,38 @@ textarea.input{height:auto;padding:10px 12px;min-height:80px}
 .lb-cat{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:14px 8px 6px;border-bottom:1px solid var(--line2);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
 .lb-cat-r{letter-spacing:0;text-transform:none;font-weight:400;color:var(--ink2);font-size:12px}
 .lb-cat.full .lb-cat-r b{background:var(--black);color:#fff;padding:1px 6px;border-radius:3px}
+.wrap.wide{max-width:1800px}
+.ci-list{display:grid;gap:8px}
+.ci-row{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:16px 18px;border:1px solid var(--line);border-radius:4px;min-height:72px}
+.ci-row:hover{border-color:var(--black)}
+.ci-row .n{font-size:20px;font-weight:600;letter-spacing:-.02em}
+.ci-row.in{background:var(--soft)}
+.ci-r{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.party{display:inline-block;font-size:.7em;font-weight:700;background:var(--black);color:#fff;border-radius:999px;padding:1px 8px;vertical-align:middle;letter-spacing:0}
+.party-pick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.party-pick button{height:54px;border:1px solid var(--line2);border-radius:4px;font-size:18px;font-weight:600}
+.party-pick button.on{background:var(--black);color:#fff;border-color:var(--black)}
+.stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:22px 0}
+.stn{border-radius:6px;padding:16px 18px;min-height:118px}
+.stn.busy{background:var(--tile);border:1px solid var(--line)}
+.stn.free{background:var(--black);color:#fff}
+.stn.free .eyebrow{color:#aaa}
+.stn-h{display:flex;justify-content:space-between;align-items:center}
+.stn-n{font-size:24px;font-weight:700;letter-spacing:-.025em;margin-top:8px;line-height:1.1}
+.qcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.qcol{border:1px solid var(--line);border-radius:6px;background:var(--soft);min-height:300px}
+.qcol-h{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.qcol-h b{font-size:18px;letter-spacing:-.02em}
+.qcol-b{padding:8px;display:grid;gap:8px;align-content:start}
+.qc{background:#fff;border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+.qc-n{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.qc-s{font-size:12px;color:var(--mute);margin-top:2px}
+.qc-s .pos{color:var(--ink)}
+.qc-a{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.called{display:flex;align-items:center;gap:18px;width:100%;text-align:left;background:var(--black);color:#fff;border-radius:6px;padding:20px 24px;margin:0 0 22px;flex-wrap:wrap}
+.called-n{font-size:30px;font-weight:700;letter-spacing:-.03em;flex:1;min-width:200px}
+@media (max-width:1050px){.qcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.qcols{grid-template-columns:1fr}}
 .filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
 .filters .search{width:170px;margin-left:auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px 14px;align-items:start}
@@ -273,7 +305,7 @@ html,body{overflow-x:hidden}
 /* ============ Constants & i18n ============ */
 const CATS = ["footwear","tops","bottoms","jackets","hoodies","accessories"];
 const HOLD = ["draft","requested","pulled","kept"]; // statuses that reserve stock and count against allocation
-const DEFAULT_CONFIG = {eventName:"Nike Seeding Suite", pin:"", alloc:{footwear:1,tops:2,bottoms:1,jackets:1,hoodies:1,accessories:2}};
+const DEFAULT_CONFIG = {eventName:"Nike Seeding Suite", pin:"", stations:3, alloc:{footwear:1,tops:2,bottoms:1,jackets:1,hoodies:1,accessories:2}};
 
 const T = {
  en:{
@@ -282,7 +314,7 @@ const T = {
   noGuests:"No guests yet. Import the guest list in Admin.", noProducts:"No products yet. Import inventory in Admin.",
   hi:"Hi", buildLook:"Build your lookbook. Tap any product to add it.",
   all:"All", footwear:"Footwear", tops:"Tops", bottoms:"Bottoms", jackets:"Jackets", hoodies:"Hoodies", accessories:"Accessories",
-  search:"Search", allSizes:"All sizes", mySizes:"My sizes", hide:"Hide", unhide:"Unhide", hiddenBadge:"Hidden", onlyHidden:"Only hidden", hideFromGuests:"Hide from guests", hideHelp:"Hidden products never show on the guest screen. Staff can still hand them out below.", givePersonally:"Hand out personally", give:"Give", giveHelp:"Adds it to the guest as a gift: marked as taking home, doesn't count against their allowance.", given:"Given", giftBadge:"Gift", g_men:"Men", g_women:"Women", g_kids:"Kids", g_unisex:"Unisex", gender:"Gender", available:"available", soldOut:"Sold out", inLookbook:"In lookbook", takeHome:"to take home", leftToTake:"left to pick", allTaken:"all picked", inLookbookLc:"in lookbook", allowHelp:"Add as many pieces as you like to try on. Your allowance is how many you take home.", lbHelp:"Try on as much as you like — then Keep up to your allowance per category.", limitReached:"Limit reached", limitToast:"{cat}: allowance reached. Return one to keep another.",
+  search:"Search", allSizes:"All sizes", mySizes:"My sizes", checkin:"Check-in", queue:"Queue", checkIn:"Check in", checkedIn:"Checked in", peopleIn:"People in", walkIn:"Walk-in", bringing:"Bringing", justThem:"Just them", undoCheckin:"Undo check-in", checkedInToast:"{name} checked in", fs_notArrived:"Not here", fs_waiting:"Waiting", fs_styling:"Styling", fs_pulling:"Pulling", fs_trying:"Trying on", fs_done:"Done", station:"Station", stnFree:"Available", callNext:"Call next", queueEmpty:"No one waiting", callTo:"{name} → Station {n}", waitingFor:"waiting", pulledLc:"pulled", picked:"picked", queueHelp:"Order is by check-in time. When a station frees up, call the next person.", yourTurn:"now styling", start:"Start", thisIpad:"This iPad is", stationsLbl:"Styling stations (iPads)", hide:"Hide", unhide:"Unhide", hiddenBadge:"Hidden", onlyHidden:"Only hidden", hideFromGuests:"Hide from guests", hideHelp:"Hidden products never show on the guest screen. Staff can still hand them out below.", givePersonally:"Hand out personally", give:"Give", giveHelp:"Adds it to the guest as a gift: marked as taking home, doesn't count against their allowance.", given:"Given", giftBadge:"Gift", g_men:"Men", g_women:"Women", g_kids:"Kids", g_unisex:"Unisex", gender:"Gender", available:"available", soldOut:"Sold out", inLookbook:"In lookbook", takeHome:"to take home", leftToTake:"left to pick", allTaken:"all picked", inLookbookLc:"in lookbook", allowHelp:"Add as many pieces as you like to try on. Your allowance is how many you take home.", lbHelp:"Try on as much as you like — then Keep up to your allowance per category.", limitReached:"Limit reached", limitToast:"{cat}: allowance reached. Return one to keep another.",
   lookbook:"My Lookbook", lookbookEmpty:"Your lookbook is empty. Tap products to add them.",
   addToLookbook:"Add to lookbook", selectSize:"Select size", yourSize:"Your size", allocFull:"You've reached your {cat} allocation",
   added:"Added to your lookbook", removed:"Removed", sendStylists:"Send to stylists", sent:"Sent to the stylists. They're pulling your pieces.",
@@ -320,7 +352,7 @@ const T = {
   noGuests:"Aún no hay invitados. Importa la lista en Admin.", noProducts:"Aún no hay productos. Importa el inventario en Admin.",
   hi:"Hola", buildLook:"Arma tu lookbook. Toca un producto para agregarlo.",
   all:"Todo", footwear:"Calzado", tops:"Tops", bottoms:"Bottoms", jackets:"Chamarras", hoodies:"Sudaderas", accessories:"Accesorios",
-  search:"Buscar", allSizes:"Todas", mySizes:"Mis tallas", hide:"Ocultar", unhide:"Mostrar", hiddenBadge:"Oculto", onlyHidden:"Solo ocultos", hideFromGuests:"Ocultar a invitados", hideHelp:"Los productos ocultos no aparecen en la pantalla de invitados. El staff puede entregarlos abajo.", givePersonally:"Entregar en persona", give:"Entregar", giveHelp:"Se agrega al invitado como regalo: se marca para llevar y no cuenta en su asignación.", given:"Entregado", giftBadge:"Regalo", g_men:"Hombre", g_women:"Mujer", g_kids:"Niños", g_unisex:"Unisex", gender:"Género", available:"disponibles", soldOut:"Agotado", inLookbook:"En lookbook", takeHome:"para llevar", leftToTake:"por elegir", allTaken:"completo", inLookbookLc:"en lookbook", allowHelp:"Agrega todas las piezas que quieras probarte. Tu asignación es lo que te llevas a casa.", lbHelp:"Pruébate todo lo que quieras y luego elige Me lo llevo hasta tu asignación por categoría.", limitReached:"Límite alcanzado", limitToast:"{cat}: asignación completa. Devuelve una para llevarte otra.",
+  search:"Buscar", allSizes:"Todas", mySizes:"Mis tallas", checkin:"Check-in", queue:"Fila", checkIn:"Registrar", checkedIn:"Registrados", peopleIn:"Personas", walkIn:"Sin registro", bringing:"Acompañantes", justThem:"Solo", undoCheckin:"Deshacer registro", checkedInToast:"{name} registrado", fs_notArrived:"No ha llegado", fs_waiting:"En espera", fs_styling:"Con stylist", fs_pulling:"Surtiendo", fs_trying:"Probándose", fs_done:"Listo", station:"Estación", stnFree:"Disponible", callNext:"Llamar siguiente", queueEmpty:"Nadie en espera", callTo:"{name} → Estación {n}", waitingFor:"esperando", pulledLc:"surtido", picked:"elegidas", queueHelp:"El orden es por hora de llegada. Cuando se libere una estación, llama al siguiente.", yourTurn:"con stylist", start:"Empezar", thisIpad:"Este iPad es", stationsLbl:"Estaciones de styling (iPads)", hide:"Ocultar", unhide:"Mostrar", hiddenBadge:"Oculto", onlyHidden:"Solo ocultos", hideFromGuests:"Ocultar a invitados", hideHelp:"Los productos ocultos no aparecen en la pantalla de invitados. El staff puede entregarlos abajo.", givePersonally:"Entregar en persona", give:"Entregar", giveHelp:"Se agrega al invitado como regalo: se marca para llevar y no cuenta en su asignación.", given:"Entregado", giftBadge:"Regalo", g_men:"Hombre", g_women:"Mujer", g_kids:"Niños", g_unisex:"Unisex", gender:"Género", available:"disponibles", soldOut:"Agotado", inLookbook:"En lookbook", takeHome:"para llevar", leftToTake:"por elegir", allTaken:"completo", inLookbookLc:"en lookbook", allowHelp:"Agrega todas las piezas que quieras probarte. Tu asignación es lo que te llevas a casa.", lbHelp:"Pruébate todo lo que quieras y luego elige Me lo llevo hasta tu asignación por categoría.", limitReached:"Límite alcanzado", limitToast:"{cat}: asignación completa. Devuelve una para llevarte otra.",
   lookbook:"Mi Lookbook", lookbookEmpty:"Tu lookbook está vacío. Toca productos para agregarlos.",
   addToLookbook:"Agregar al lookbook", selectSize:"Elige talla", yourSize:"Tu talla", allocFull:"Llegaste a tu límite de {cat}",
   added:"Agregado a tu lookbook", removed:"Eliminado", sendStylists:"Enviar a stylists", sent:"Enviado. El equipo está preparando tus piezas.",
@@ -463,6 +495,7 @@ const S = {
 };
 try{ S.activeGuest = localStorage.getItem("ss_active") || null; }catch(e){}
 try{ S.unlocked = sessionStorage.getItem("ss_unlocked")==="1"; }catch(e){}
+try{ S.myStation = +localStorage.getItem("ss_station") || null; }catch(e){}
 
 /* ============ Local mock DB (demo mode when no backend is configured) ============ */
 function makeMockDB(){
@@ -565,6 +598,8 @@ function topBar(){
     '<a class="brand" href="#guest" aria-label="Seeding Suite"><img class="logo-word" src="assets/seeding-suite-wordmark.webp" alt="Seeding Suite"><span>'+esc(S.local?t("localMode"):(S.config.eventName&&S.config.eventName!=="Nike Seeding Suite"?S.config.eventName:""))+'</span></a>'+
     '<nav class="nav">'+
       '<a href="#guest" class="'+(v==="guest"?"on":"")+'">'+t("guest")+'</a>'+
+      '<a href="#check-in" class="'+(v==="checkin"?"on":"")+'">'+t("checkin")+'</a>'+
+      '<a href="#queue" class="'+(v==="queue"?"on":"")+'">'+t("queue")+'</a>'+
       '<a href="#back-of-house" class="'+(v==="boh"?"on":"")+'">'+t("boh")+'</a>'+
       '<a href="#admin" class="'+(v==="admin"?"on":"")+'">'+t("admin")+'</a>'+
     '</nav>'+
@@ -579,6 +614,8 @@ function viewHTML(){
   let banner = "";
   if(S.dbFailed) banner = '<div class="wrap" style="padding-bottom:0"><div class="notice">'+esc(t("noDb"))+'</div></div>';
   if(S.view==="boh") return banner+bohHTML();
+  if(S.view==="checkin") return banner+checkinHTML();
+  if(S.view==="queue") return banner+queueHTML();
   if(S.view==="admin") return banner+adminHTML();
   return banner+guestHTML();
 }
@@ -679,10 +716,15 @@ function pickerHTML(){
   let h = '<div class="wrap"><div class="hero">'+tapeLogoHTML(tapeElapsed(),"hero-word")+'</div><div class="picker-head"><div><div class="eyebrow">'+esc(S.config.eventName||"")+'</div><h1 style="margin-top:8px">'+esc(t("welcome"))+'.</h1><p class="muted" style="margin-top:10px;font-size:17px">'+esc(t("selectName"))+'</p></div>'+
     '<input id="q-gname" data-live="1" class="input" style="max-width:300px" placeholder="'+esc(t("searchName"))+'" value="'+esc(S.gq)+'"></div>';
   if(!Object.keys(S.guests).length) return h+'<div class="empty">'+esc(t("noGuests"))+'</div></div>';
+  const stations = stationsState();
+  const mine = S.myStation && stations[S.myStation];
+  if(mine) h += '<button class="called" data-act="pickGuest" data-id="'+esc(mine.id)+'"><span class="eyebrow" style="color:#bbb">'+esc(t("station"))+' '+S.myStation+' · '+esc(t("yourTurn"))+'</span><span class="called-n">'+esc(mine.name)+'</span><span class="btn" style="background:#fff;color:#111">'+esc(t("start"))+' →</span></button>';
   h += '<div class="guest-grid">'+gs.map(g=>{
     const st = guestStage(g);
     return '<button class="gtile '+(st==="done"?"done":"")+'" data-act="pickGuest" data-id="'+esc(g.id)+'"><div class="n">'+esc(g.name)+'</div><div class="row" style="justify-content:space-between"><span class="muted small">'+esc(g.role||"")+'</span>'+(st!=="waiting"?'<span class="badge '+(st==="done"?"grey":"")+'">'+esc(t(st))+'</span>':'')+'</div></button>';
-  }).join("")+'</div></div>';
+  }).join("")+'</div>';
+  h += '<div class="row small muted" style="margin-top:40px;gap:8px;flex-wrap:wrap"><span>'+esc(t("thisIpad"))+':</span>'+
+       ['',...Array.from({length:stationCount()},(_,i)=>i+1)].map(n=>'<button class="chip sm '+((S.myStation||"")==n?"on":"")+'" data-act="setStation" data-v="'+n+'">'+(n?esc(t("station"))+' '+n:'—')+'</button>').join("")+'</div></div>';
   return h;
 }
 function statusBadge(st){
@@ -745,6 +787,99 @@ function productModalHTML(id){
   if(full) h += '<p class="small" style="margin-bottom:10px">'+esc(t("allocFull",{cat:t(p.category).toLowerCase()}))+'</p>';
   h += '<button class="btn block" data-act="addPick" '+((sel && !full && availOf(p,sel,res)>0)?"":"disabled")+'>'+esc(t("addToLookbook"))+'</button></div>';
   h += '</div></div>';
+  return h;
+}
+
+
+/* ============ CHECK-IN + QUEUE ============ */
+// Flow stages: notArrived → waiting (checked in) → styling (at a station iPad) → pulling → trying → done
+const FLOW = ["waiting","styling","pulling","trying","done"];
+function flowStage(g){
+  if(g.completedAt) return "done";
+  const ps = picksOf(g.id);
+  if(g.sentAt || ps.some(p=>p.status!=="draft")){
+    if(ps.some(p=>p.status==="requested")) return "pulling";
+    if(ps.some(p=>["pulled","kept","returned","unavailable"].includes(p.status))) return "trying";
+  }
+  if(g.stylingAt) return "styling";
+  if(g.checkedInAt) return "waiting";
+  return "notArrived";
+}
+const stationCount = () => Math.max(1, Math.min(12, parseInt(S.config.stations,10)||3));
+function stationsState(){
+  const st = {}; for(let i=1;i<=stationCount();i++) st[i]=null;
+  Object.values(S.guests).forEach(g=>{ if(flowStage(g)==="styling" && g.station && st.hasOwnProperty(g.station) && !st[g.station]) st[g.station]=g; });
+  return st;
+}
+const waitingQueue = () => Object.values(S.guests).filter(g=>flowStage(g)==="waiting").sort((a,b)=>(a.checkedInAt||0)-(b.checkedInAt||0));
+function since(ts){ if(!ts) return ""; const m=Math.max(0,Math.round((now()-ts)/60000)); return m<60? m+" min" : Math.floor(m/60)+"h "+(m%60)+"m"; }
+const partyTxt = g => g.party ? " +"+g.party : "";
+async function callToStation(gid, station){
+  const ts=now(); const g=S.guests[gid]; if(!g) return;
+  await w(()=>gDoc(gid).update({stylingAt:ts, station:+station, checkedInAt:g.checkedInAt||ts}),"guest");
+  toast(t("callTo",{name:g.name, n:station}));
+}
+async function callNext(station){
+  const q = waitingQueue(); if(!q.length){ toast(t("queueEmpty")); return; }
+  await callToStation(q[0].id, station);
+}
+
+function checkinHTML(){
+  const all = sortedGuests();
+  const q = norm(S.ciQ||"");
+  const list = all.filter(g=>!q || norm(g.name+" "+(g.role||"")).includes(q));
+  const inCount = all.filter(g=>g.checkedInAt).length;
+  const people = all.filter(g=>g.checkedInAt).reduce((a,g)=>a+1+(+g.party||0),0);
+  let h = '<div class="wrap"><div class="row" style="align-items:flex-end;flex-wrap:wrap;gap:16px"><div><div class="eyebrow">'+esc(S.config.eventName||"")+'</div><h1 style="margin-top:6px">'+esc(t("checkin"))+'</h1></div><span class="spacer"></span>'+
+       '<div class="stat" style="min-width:150px"><div class="k">'+esc(t("checkedIn"))+'</div><div class="v">'+inCount+' <span style="font-size:16px;color:var(--mute);font-weight:400">/ '+all.length+'</span></div></div>'+
+       '<div class="stat" style="min-width:150px"><div class="k">'+esc(t("peopleIn"))+'</div><div class="v">'+people+'</div></div></div>';
+  h += '<div class="row" style="margin:22px 0 16px;gap:10px"><input id="q-ci" data-live="1" class="input" style="font-size:20px;height:56px" placeholder="'+esc(t("searchName"))+'" value="'+esc(S.ciQ||"")+'"><button class="btn ghost" style="height:56px" data-act="walkIn">+ '+esc(t("walkIn"))+'</button></div>';
+  if(!all.length) h += '<div class="empty">'+esc(t("noGuests"))+'</div>';
+  h += '<div class="ci-list">'+list.map(g=>{
+    const st=flowStage(g);
+    return '<button class="ci-row '+(g.checkedInAt?"in":"")+'" data-act="ciOpen" data-id="'+esc(g.id)+'"><div style="min-width:0"><div class="n">'+esc(g.name)+(g.party?' <span class="party">+'+g.party+'</span>':'')+'</div><div class="small muted">'+esc(g.role||"")+'</div></div>'+
+      (g.checkedInAt?'<div class="ci-r"><span class="badge solid">'+esc(t("fs_"+st))+'</span><span class="small muted">'+esc(new Date(g.checkedInAt).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}))+'</span></div>':'<span class="btn sm">'+esc(t("checkIn"))+'</span>')+'</button>';
+  }).join("")+'</div></div>';
+  return h;
+}
+function ciModalHTML(id){
+  const g=S.guests[id]; if(!g) return "";
+  const party = S.modal.party!=null ? S.modal.party : (+g.party||0);
+  return '<div class="mbody" style="display:grid;gap:18px"><div><div class="eyebrow">'+esc(g.role||t("guest"))+'</div><h2 style="margin-top:6px">'+esc(g.name)+'</h2>'+
+    (g.notes?'<p class="small" style="margin-top:6px">'+esc(g.notes)+'</p>':'')+'</div>'+
+    '<div><div class="eyebrow" style="margin-bottom:8px">'+esc(t("bringing"))+'</div><div class="party-pick">'+[0,1,2,3,4].map(n=>'<button class="'+(party===n?"on":"")+'" data-act="ciParty" data-v="'+n+'">'+(n?"+"+n:esc(t("justThem")))+'</button>').join("")+'</div></div>'+
+    (g.checkedInAt
+      ? '<div class="row"><button class="link" data-act="ciUndo" data-id="'+esc(g.id)+'">'+esc(t("undoCheckin"))+'</button><span class="spacer"></span><button class="btn" data-act="ciSave" data-id="'+esc(g.id)+'">'+esc(t("save"))+'</button></div>'
+      : '<button class="btn block" style="height:56px;font-size:17px" data-act="ciDo" data-id="'+esc(g.id)+'">'+esc(t("checkIn"))+(party?' · +'+party:'')+'</button>')+'</div>';
+}
+
+function queueHTML(){
+  const gs = Object.values(S.guests);
+  const by = {}; FLOW.forEach(f=>by[f]=[]);
+  gs.forEach(g=>{ const st=flowStage(g); if(by[st]) by[st].push(g); });
+  const q = waitingQueue();
+  const stations = stationsState();
+  const firstTs = (g,k)=>g[k]||0;
+  by.pulling.sort((a,b)=>(a.sentAt||0)-(b.sentAt||0));
+  by.trying.sort((a,b)=>(a.sentAt||0)-(b.sentAt||0));
+  by.done.sort((a,b)=>(b.completedAt||0)-(a.completedAt||0));
+  const card = (g, sub, extra) => '<div class="qc"><div class="qc-n">'+esc(g.name)+(g.party?' <span class="party">+'+g.party+'</span>':'')+'</div><div class="qc-s">'+sub+'</div>'+(extra||"")+'</div>';
+  let h = '<div class="wrap wide"><div class="row" style="align-items:flex-end;flex-wrap:wrap;gap:12px"><div><div class="eyebrow">'+esc(S.config.eventName||"")+'</div><h1 style="margin-top:6px">'+esc(t("queue"))+'</h1></div><span class="spacer"></span>'+
+       '<span class="small muted">'+esc(t("queueHelp"))+'</span></div>';
+  // stations strip
+  h += '<div class="stations">'+Object.keys(stations).map(n=>{ const g=stations[n];
+    return '<div class="stn '+(g?"busy":"free")+'"><div class="stn-h"><span class="eyebrow">'+esc(t("station"))+' '+n+'</span>'+(g?'<span class="small">'+esc(since(g.stylingAt))+'</span>':'')+'</div>'+
+      (g ? '<div class="stn-n">'+esc(g.name)+(g.party?' <span class="party">+'+g.party+'</span>':'')+'</div><div class="small" style="opacity:.7">'+esc(t("fs_styling"))+'</div>'
+         : '<div class="stn-n">'+esc(t("stnFree"))+'</div>'+(q.length?'<button class="btn sm" style="background:#fff;color:#111;margin-top:8px" data-act="callNext" data-v="'+n+'">'+esc(t("callNext"))+': '+esc(q[0].name)+'</button>':'<div class="small" style="opacity:.6;margin-top:8px">'+esc(t("queueEmpty"))+'</div>'))+'</div>';
+  }).join("")+'</div>';
+  // columns
+  const col = (key, items, render) => '<div class="qcol"><div class="qcol-h"><span>'+esc(t("fs_"+key))+'</span><b>'+items.length+'</b></div><div class="qcol-b">'+(items.length?items.map(render).join(""):'<div class="small muted" style="padding:10px 4px">—</div>')+'</div></div>';
+  h += '<div class="qcols">'+
+    col("waiting", q, (g,i)=>card(g, '<b class="pos">#'+(i+1)+'</b> · '+esc(t("waitingFor"))+' '+esc(since(g.checkedInAt)), '<div class="qc-a">'+Object.keys(stations).filter(n=>!stations[n]).map(n=>'<button class="btn ghost xs" data-act="callTo" data-id="'+esc(g.id)+'" data-v="'+n+'">→ '+esc(t("station"))+' '+n+'</button>').join("")+'</div>')) +
+    col("pulling", by.pulling, g=>{ const ps=picksOf(g.id); const r=ps.filter(p=>p.status==="requested").length, d=ps.filter(p=>p.status==="pulled").length; return card(g, esc(d+" / "+(r+d)+" "+t("pulledLc"))+' · '+esc(since(g.sentAt))+(g.rack?' · '+esc(t("rack"))+' '+esc(g.rack):'')); }) +
+    col("trying", by.trying, g=>{ const a=allocOf(g), u=usedOf(g.id); const tot=CATS.reduce((x,c)=>x+a[c],0), used=CATS.reduce((x,c)=>x+u[c],0); return card(g, esc(used+" / "+tot+" "+t("picked"))+(g.rack?' · '+esc(t("rack"))+' '+esc(g.rack):'')); }) +
+    col("done", by.done, g=>card(g, esc(new Date(g.completedAt).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})))) +
+  '</div></div>';
   return h;
 }
 
@@ -831,7 +966,8 @@ function adminHTML(){
   // Event
   h += '<section class="sec"><div class="sec-h"><h3>'+esc(t("eventSettings"))+'</h3></div><div class="two"><div style="display:grid;gap:12px">'+
      '<label class="fl">'+esc(t("eventName"))+'<input class="input" id="cfg-name" data-change="cfgName" value="'+esc(c.eventName||"")+'"></label>'+
-     '<label class="fl">'+esc(t("staffPin"))+'<input class="input" id="cfg-pin" data-change="cfgPin" inputmode="numeric" maxlength="8" value="'+esc(c.pin||"")+'" placeholder="—"></label></div>'+
+     '<label class="fl">'+esc(t("staffPin"))+'<input class="input" id="cfg-pin" data-change="cfgPin" inputmode="numeric" maxlength="8" value="'+esc(c.pin||"")+'" placeholder="—"></label>'+
+     '<label class="fl">'+esc(t("stationsLbl"))+'<input class="input" id="cfg-st" data-change="cfgStations" type="number" min="1" max="12" value="'+stationCount()+'"></label></div>'+
      '<div><div class="fl" style="margin-bottom:6px">'+esc(t("defaultAlloc"))+'</div><div class="form-grid" style="grid-template-columns:repeat(3,1fr)">'+
      CATS.map(k=>'<label class="fl">'+esc(t(k))+'<input class="input" type="number" min="0" id="cfg-a-'+k+'" data-change="cfgAlloc" data-k="'+k+'" value="'+(+c.alloc[k]||0)+'"></label>').join("")+'</div></div></div></section>';
   // Import
@@ -891,6 +1027,7 @@ function renderModal(){
   else if(m.type==="editProduct") inner = editProductHTML(m.id);
   else if(m.type==="editGuest"){ narrow=true; inner = editGuestHTML(m.id); }
   else if(m.type==="swap"){ narrow=true; inner = swapHTML(m.id); }
+  else if(m.type==="ci"){ narrow=true; inner = ciModalHTML(m.id); }
   else if(m.type==="result"){ narrow=true; inner='<div class="mbody"><h3 style="margin-bottom:12px">'+esc(m.title)+'</h3><div class="small" style="white-space:pre-wrap;max-height:50vh;overflow:auto">'+esc(m.text)+'</div><div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn sm" data-act="closeModal">OK</button></div></div>'; }
   if(!inner){ S.modal=null; root.innerHTML=""; return; }
   const keep={}; root.querySelectorAll("input[id],select[id],textarea[id]").forEach(el=>{ keep[el.id]= el.type==="checkbox"?el.checked:el.value; });
@@ -943,15 +1080,18 @@ function toast(msg){ const el=$("#toast"); el.textContent=msg; el.classList.remo
 
 /* ============ Actions ============ */
 const pinPending = {to:null};
+const HASHES = {guest:"guest", checkin:"check-in", queue:"queue", boh:"back-of-house", admin:"admin"};
+const hashFor = v => HASHES[v]||"guest";
+const viewFromHash = h => Object.keys(HASHES).find(k=>HASHES[k]===h) || "guest";
 function go(view){
-  const needsPin = (view==="boh"||view==="admin") && S.config.pin && !S.unlocked;
+  const needsPin = view!=="guest" && S.config.pin && !S.unlocked;
   if(needsPin){ pinPending.to=view; openModal({type:"pin"}); return false; }
   S.view=view; render(); return true;
 }
 function routeFromHash(){
   const h = (location.hash||"").replace("#","");
-  const v = h==="back-of-house"?"boh":h==="admin"?"admin":"guest";
-  if(v!==S.view){ if(!go(v)){ /* stay */ history.replaceState(null,"",S.view==="boh"?"#back-of-house":"#"+S.view); } }
+  const v = viewFromHash(h);
+  if(v!==S.view){ if(!go(v)){ /* stay */ history.replaceState(null,"","#"+hashFor(S.view)); } }
   else render();
 }
 window.addEventListener("hashchange", routeFromHash);
@@ -980,7 +1120,8 @@ async function addPick(){
 const handlers = {
   lang: el=>{ LANG=el.dataset.v; try{localStorage.setItem("ss_lang",LANG);}catch(e){} document.documentElement.lang=LANG; render(); },
   cat: el=>{ S.cat=el.dataset.v; render(); },
-  pickGuest: el=>{ S.activeGuest=el.dataset.id; try{localStorage.setItem("ss_active",S.activeGuest);}catch(e){} S.cat="all"; S.q=""; S.sizeMine=true; S.sizeSel=[]; S.genderF=normGender((S.guests[el.dataset.id]||{}).gender)||"all"; if(S.genderF==="unisex") S.genderF="all"; window.scrollTo(0,0); render(); },
+  pickGuest: el=>{ { const g0=S.guests[el.dataset.id]; if(g0 && !g0.stylingAt && !g0.sentAt){ const ts=now(); w(()=>gDoc(g0.id).update({stylingAt:ts, checkedInAt:g0.checkedInAt||ts, station:S.myStation||g0.station||null}),"guest"); } }
+    S.activeGuest=el.dataset.id; try{localStorage.setItem("ss_active",S.activeGuest);}catch(e){} S.cat="all"; S.q=""; S.sizeMine=true; S.sizeSel=[]; S.genderF=normGender((S.guests[el.dataset.id]||{}).gender)||"all"; if(S.genderF==="unisex") S.genderF="all"; window.scrollTo(0,0); render(); },
   switchGuest: ()=>{ S.logoStart=null; S.activeGuest=null; S.gq=""; S.lbOpen=false; try{localStorage.removeItem("ss_active");}catch(e){} render(); },
   toggleLb: ()=>{ S.lbOpen=!S.lbOpen; render(); },
   openProduct: el=>{ const p=S.products[el.dataset.id]; const g=S.guests[S.activeGuest]; const rec=sizeForCat(g,p.category); const res=reservedMap();
@@ -993,6 +1134,7 @@ const handlers = {
   setPick: el=>setPick(el.dataset.id, el.dataset.v),
   submitLb: async ()=>{ const g=S.guests[S.activeGuest]; const ds=picksOf(g.id).filter(p=>p.status==="draft"); const ts=now();
     for(const p of ds){ await w(()=>kDoc(p.id).update({status:"requested",requestedAt:ts,updatedAt:ts}),"pick"); }
+    if(!g.sentAt) await w(()=>gDoc(g.id).update({sentAt:ts, checkedInAt:g.checkedInAt||ts, stylingAt:g.stylingAt||ts}),"guest");
     toast(t("sent")); },
   finishGuest: ()=>ask(t("finishQ")+"  "+(()=>{ const g=S.guests[S.activeGuest]; const a=allocOf(g),u=usedOf(g.id); return CATS.filter(c=>a[c]>0||u[c]>0).map(c=>t(c)+" "+u[c]+"/"+a[c]).join(" · "); })(), async ()=>{ const g=S.guests[S.activeGuest]; await w(()=>gDoc(g.id).update({completedAt:now()}),"guest"); toast(t("finished")); handlers.switchGuest(); }),
   finishGuestStaff: el=>w(()=>gDoc(el.dataset.id).update({completedAt:now()}),"guest"),
@@ -1005,8 +1147,8 @@ const handlers = {
   closeModal: ()=>closeModal(),
   scrim: (el,ev)=>{ if(ev.target===el) closeModal(); },
   confirmYes: ()=>{ const cb=confirmCb; confirmCb=null; closeModal(); cb&&cb(); },
-  pinOk: ()=>{ const v=$("#pin-in").value; if(v===String(S.config.pin)){ S.unlocked=true; try{sessionStorage.setItem("ss_unlocked","1");}catch(e){} const to=pinPending.to; closeModal(); S.view=to; location.hash = to==="boh"?"back-of-house":to; render(); } else { $("#pin-err").textContent=t("wrongPin"); $("#pin-in").value=""; } },
-  pinCancel: ()=>{ closeModal(); history.replaceState(null,"",S.view==="boh"?"#back-of-house":"#"+S.view); render(); },
+  pinOk: ()=>{ const v=$("#pin-in").value; if(v===String(S.config.pin)){ S.unlocked=true; try{sessionStorage.setItem("ss_unlocked","1");}catch(e){} const to=pinPending.to; closeModal(); S.view=to; location.hash = hashFor(to); render(); } else { $("#pin-err").textContent=t("wrongPin"); $("#pin-in").value=""; } },
+  pinCancel: ()=>{ closeModal(); history.replaceState(null,"","#"+hashFor(S.view)); render(); },
   editProduct: el=>openModal({type:"editProduct",id:el.dataset.id}),
   saveProduct: async el=>{ const id=el.dataset.id; const patch={name:$("#ep-name").value.trim(),color:$("#ep-color").value.trim(),category:$("#ep-cat").value,gender:$("#ep-gender").value,hidden:$("#ep-hidden").checked,sizes:parseSizesText($("#ep-sizes").value)};
     document.activeElement && document.activeElement.blur(); closeModal();
@@ -1018,12 +1160,13 @@ const handlers = {
   saveGuest: async el=>{ const id=el.dataset.id||rid(); const name=$("#eg-name").value.trim(); if(!name) return;
     const base = S.guests[id] ? {...S.guests[id]} : {alloc:{},createdAt:now()}; delete base.id;
     const doc={...base,name,role:$("#eg-role").value.trim(),topSize:$("#eg-top").value.trim(),bottomSize:$("#eg-bottom").value.trim(),shoeSize:$("#eg-shoe").value.trim(),notes:$("#eg-notes").value.trim()};
+    if(S.modal && S.modal.walkIn){ doc.checkedInAt=now(); doc.party=0; }
     document.activeElement && document.activeElement.blur(); closeModal(); await w(()=>gDoc(id).set(doc),"guest"); toast(t("saved")); },
   deleteGuest: el=>ask(t("deleteQ"), async ()=>{ const id=el.dataset.id; for(const p of picksOf(id)) await w(()=>kDoc(p.id).delete()); await w(()=>gDoc(id).delete(),"guest"); }),
-  resetGuest: el=>ask(t("resetLook")+"?", async ()=>{ const id=el.dataset.id; for(const p of picksOf(id)) await w(()=>kDoc(p.id).delete()); await w(()=>gDoc(id).update({completedAt:null,rack:""}),"guest"); }),
+  resetGuest: el=>ask(t("resetLook")+"?", async ()=>{ const id=el.dataset.id; for(const p of picksOf(id)) await w(()=>kDoc(p.id).delete()); await w(()=>gDoc(id).update({completedAt:null,rack:"",sentAt:null,stylingAt:null,station:null}),"guest"); }),
   clearPicks: ()=>ask(t("clearPicksQ"), async ()=>{ const ps=Object.keys(S.picks); S.busy={label:t("clearPicks"),done:0,total:ps.length}; render();
     for(const id of ps){ await w(()=>kDoc(id).delete()); S.busy.done++; render(); }
-    for(const g of Object.values(S.guests)) if(g.completedAt||g.rack) await w(()=>gDoc(g.id).update({completedAt:null,rack:""}));
+    for(const g of Object.values(S.guests)) if(g.completedAt||g.rack||g.checkedInAt||g.sentAt) await w(()=>gDoc(g.id).update({completedAt:null,rack:"",sentAt:null,stylingAt:null,station:null,checkedInAt:null,party:0}));
     S.busy=null; render(); }),
   clearAll: ()=>ask(t("clearAllQ"), async ()=>{ const all=[...Object.keys(S.picks).map(i=>kDoc(i)),...Object.keys(S.guests).map(i=>gDoc(i)),...Object.keys(S.products).map(i=>pDoc(i))];
     S.busy={label:t("clearAll"),done:0,total:all.length}; render(); for(const r of all){ await w(()=>r.delete()); S.busy.done++; render(); } S.busy=null; render(); }),
@@ -1044,6 +1187,16 @@ const handlers = {
     await w(()=>kDoc(id).set({guestId:gid,sku:p.id,size,cat:p.category,status:"kept",gift:true,createdAt:ts,updatedAt:ts,decidedAt:ts}),"pick");
     toast(t("given")+" — "+(S.guests[gid]||{}).name);
   },
+  ciOpen: el=>openModal({type:"ci",id:el.dataset.id,party:null}),
+  ciParty: el=>{ S.modal.party=+el.dataset.v; renderModal(); },
+  ciDo: async el=>{ const id=el.dataset.id, party=S.modal.party!=null?S.modal.party:(+(S.guests[id]||{}).party||0); closeModal(); S.ciQ="";
+    await w(()=>gDoc(id).update({checkedInAt:now(), party}),"guest"); toast(t("checkedInToast",{name:(S.guests[id]||{}).name||""})); },
+  ciSave: async el=>{ const id=el.dataset.id, party=S.modal.party!=null?S.modal.party:(+(S.guests[id]||{}).party||0); closeModal(); await w(()=>gDoc(id).update({party}),"guest"); },
+  ciUndo: el=>ask(t("undoCheckin")+"?", async ()=>{ await w(()=>gDoc(el.dataset.id).update({checkedInAt:null, stylingAt:null, station:null}),"guest"); }),
+  walkIn: ()=>openModal({type:"editGuest",id:null,walkIn:true}),
+  callNext: el=>callNext(el.dataset.v),
+  callTo: el=>callToStation(el.dataset.id, el.dataset.v),
+  setStation: el=>{ S.myStation = el.dataset.v ? +el.dataset.v : null; try{ S.myStation?localStorage.setItem("ss_station",S.myStation):localStorage.removeItem("ss_station"); }catch(e){} render(); },
   replayLogo: ()=>{ S.logoStart=now(); render(); },
   signOut: async ()=>{ try{ await S.sb.auth.signOut(); }catch(e){} location.reload(); },
   tplInv: ()=>downloadTemplate("inv"),
@@ -1068,6 +1221,7 @@ document.addEventListener("input", ev=>{
   if(el.id==="q-guest"){ S.q=el.value; render(); }
   if(el.id==="q-gname"){ S.gq=el.value; render(); }
   if(el.id==="q-adm"){ S.admQ=el.value; render(); }
+  if(el.id==="q-ci"){ S.ciQ=el.value; render(); }
 });
 document.addEventListener("keydown", ev=>{
   if(ev.key==="Escape" && S.modal) closeModal();
@@ -1079,6 +1233,7 @@ document.addEventListener("change", async ev=>{
   if(k==="rack") await w(()=>gDoc(id).update({rack:el.value.trim()}),"rack");
   if(k==="cfgName") await saveCfg({eventName:el.value.trim()});
   if(k==="cfgPin") await saveCfg({pin:el.value.trim()});
+  if(k==="cfgStations") await saveCfg({stations:Math.max(1,Math.min(12,parseInt(el.value,10)||3))});
   if(k==="cfgAlloc"){ const a={...S.config.alloc}; a[el.dataset.k]=Math.max(0,parseInt(el.value,10)||0); await saveCfg({alloc:a}); }
   if(k==="gField") await w(()=>gDoc(id).update({[el.dataset.f]:el.value.trim()}),"guest");
   if(k==="gAlloc"){ const v=Math.max(0,parseInt(el.value,10)||0); await w(()=>gDoc(id).update({alloc:{[el.dataset.k]:v}}),"guest"); }
@@ -1472,7 +1627,7 @@ function startData(){
 async function boot(){
   document.documentElement.lang=LANG;
   const h=(location.hash||"").replace("#","");
-  S.view = h==="back-of-house"?"boh":h==="admin"?"admin":"guest";
+  S.view = viewFromHash(h);
   render();
   let cfg=null;
   try{ const r=await fetch("/api/config",{cache:"no-store"}); if(r.ok) cfg=await r.json(); }catch(e){}
