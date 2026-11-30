@@ -3,7 +3,7 @@
 Inventory, talent lookbooks and back-of-house fulfillment for a Nike seeding suite.
 Static web app + two Vercel serverless functions + Supabase (database, realtime sync, image storage, staff login).
 
-- `#guest`: shared iPads. A guest taps their name, browses inventory, builds a lookbook, sends it to stylists, then picks Keep or Return for each item after trying it on.
+- `#styling`: shared styling iPads (old `#guest` links still work). A guest taps their name, browses inventory, builds a lookbook, sends it to stylists, then picks Keep or Return for each item after trying it on.
 - `#back-of-house`: the pull queue per guest (with rack #), a combined pick list, fitting and completed guests.
 - `#admin`: event settings, default allocations, staff PIN, Excel import and templates, product images, report export.
 - EN / ES toggle in the header.
@@ -44,7 +44,7 @@ supabase/schema.sql   tables, security rules, realtime, image bucket
 2. **Admin**: set the event name, default allocations and a staff PIN.
 3. Download the templates, fill them in, then import the inventory and guest list. After an inventory import, the app automatically tries to fetch a Nike image for each new SKU.
 4. Fix any missing images: drop files named by SKU (e.g. `DD1391-100.jpg`), or open a product and paste an image copied from nike.com.
-5. Guest iPads: open `/#guest`. Back of house: open `/#back-of-house` (the PIN is asked for once per browser session).
+5. Styling iPads: open `/#styling`. Door: `/#check-in`. Queue screen: `/#queue`. Back of house: open `/#back-of-house` (the PIN is asked for once per browser session).
 
 ## Excel formats
 - **Inventory**: `SKU | Product Name | Category | Color | Size | Quantity`, with one row per SKU + size. Categories: Footwear, Tops, Bottoms, Jackets, Hoodies, Accessories (Spanish names also work).
