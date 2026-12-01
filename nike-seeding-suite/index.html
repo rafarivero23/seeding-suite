@@ -135,6 +135,13 @@ textarea.input{height:auto;padding:10px 12px;min-height:80px}
 .lb-cat.full .lb-cat-r b{background:var(--black);color:#fff;padding:1px 6px;border-radius:3px}
 .wrap.wide{max-width:1800px}
 .ci-list{display:grid;gap:8px}
+.modal .wv{display:grid;gap:14px}
+.wv-text{border:1px solid var(--line);background:var(--soft);border-radius:4px;padding:16px 18px;max-height:34vh;overflow:auto;font-size:14px;line-height:1.55;color:var(--ink2)}
+.sigpad{width:100%;height:190px;border:1.5px dashed var(--line2);border-radius:4px;background:#fff;touch-action:none;display:block}
+.idshot{display:flex;align-items:center;justify-content:center;border:1.5px dashed var(--line2);border-radius:6px;min-height:280px;background:var(--soft);cursor:pointer;overflow:hidden}
+.idshot img{max-width:100%;max-height:50vh;object-fit:contain}
+.idshot-ph{text-align:center;font-size:15px;color:var(--ink2);line-height:2}
+.wv-img{max-width:100%;border:1px solid var(--line);border-radius:4px;background:#fff}
 .ci-row{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:16px 18px;border:1px solid var(--line);border-radius:4px;min-height:72px}
 .ci-row:hover{border-color:var(--black)}
 .ci-row .n{font-size:20px;font-weight:600;letter-spacing:-.02em}
@@ -305,7 +312,7 @@ html,body{overflow-x:hidden}
 /* ============ Constants & i18n ============ */
 const CATS = ["footwear","tops","bottoms","jackets","hoodies","accessories"];
 const HOLD = ["draft","requested","pulled","kept"]; // statuses that reserve stock and count against allocation
-const DEFAULT_CONFIG = {eventName:"Nike Seeding Suite", pin:"", stations:3, alloc:{footwear:1,tops:2,bottoms:1,jackets:1,hoodies:1,accessories:2}};
+const DEFAULT_CONFIG = {eventName:"Nike Seeding Suite", pin:"", stations:3, waiverOn:true, idOn:true, waiverEn:"", waiverEs:"", alloc:{footwear:1,tops:2,bottoms:1,jackets:1,hoodies:1,accessories:2}};
 
 const T = {
  en:{
@@ -314,7 +321,7 @@ const T = {
   noGuests:"No guests yet. Import the guest list in Admin.", noProducts:"No products yet. Import inventory in Admin.",
   hi:"Hi", buildLook:"Build your lookbook. Tap any product to add it.",
   all:"All", footwear:"Footwear", tops:"Tops", bottoms:"Bottoms", jackets:"Jackets", hoodies:"Hoodies", accessories:"Accessories",
-  search:"Search", allSizes:"All sizes", mySizes:"My sizes", styling:"Styling", toCm:"Footwear → CM", toCmQ:"Convert all footwear sizes and guest shoe sizes from US to CM (Nike MX chart)? Women's products use the women's row.", footwearConverted:"footwear products converted", guestsConverted:"guest shoe sizes converted", checkin:"Check-in", queue:"Queue", checkIn:"Check in", checkedIn:"Checked in", peopleIn:"People in", walkIn:"Walk-in", bringing:"Bringing", justThem:"Just them", undoCheckin:"Undo check-in", checkedInToast:"{name} checked in", fs_notArrived:"Not here", fs_waiting:"Waiting", fs_styling:"Styling", fs_pulling:"Pulling", fs_trying:"Trying on", fs_done:"Done", station:"Station", stnFree:"Available", callNext:"Call next", queueEmpty:"No one waiting", callTo:"{name} → Station {n}", waitingFor:"waiting", pulledLc:"pulled", picked:"picked", queueHelp:"Order is by check-in time. When a station frees up, call the next person.", yourTurn:"now styling", start:"Start", thisIpad:"This iPad is", stationsLbl:"Styling stations (iPads)", hide:"Hide", unhide:"Unhide", hiddenBadge:"Hidden", onlyHidden:"Only hidden", hideFromGuests:"Hide from guests", hideHelp:"Hidden products never show on the guest screen. Staff can still hand them out below.", givePersonally:"Hand out personally", give:"Give", giveHelp:"Adds it to the guest as a gift: marked as taking home, doesn't count against their allowance.", given:"Given", giftBadge:"Gift", g_men:"Men", g_women:"Women", g_kids:"Kids", g_unisex:"Unisex", gender:"Gender", available:"available", soldOut:"Sold out", inLookbook:"In lookbook", takeHome:"to take home", leftToTake:"left to pick", allTaken:"all picked", inLookbookLc:"in lookbook", allowHelp:"Add as many pieces as you like to try on. Your allowance is how many you take home.", lbHelp:"Try on as much as you like — then Keep up to your allowance per category.", limitReached:"Limit reached", limitToast:"{cat}: allowance reached. Return one to keep another.",
+  search:"Search", allSizes:"All sizes", mySizes:"My sizes", styling:"Styling", waiver:"Waiver", fullName:"Full name", signHere:"Sign here", clear:"Clear", agree:"I have read and accept the terms above.", back:"Back", next:"Next", idPhoto:"ID photo", idTitle:"Photo of ID", idHelp:"Tap below to take a photo of the front of the guest's ID. Make sure the name and photo are readable.", takePhoto:"Take photo", retake:"Retake", saving:"Saving", waiverErr:"Couldn't save the waiver", waiverSigned:"Waiver", waiverPending:"Waiver pending", idPending:"ID pending", view:"View", completeWaiver:"Waiver & ID", nextWaiver:"Next: waiver", signedBy:"Signed by", noWaiver:"No waiver yet", waiverText:"Waiver text", resign:"Sign again", signedLc:"signed", requireWaiver:"Require signed waiver at check-in", requireId:"Require ID photo at check-in", waiverHelp:"Leave blank to use the default text. Placeholders: {name}, {event}, {date}. Have legal review the text before the event. Signatures and ID photos are stored privately — only signed-in staff can open them.", toCm:"Footwear → CM", toCmQ:"Convert all footwear sizes and guest shoe sizes from US to CM (Nike MX chart)? Women's products use the women's row.", footwearConverted:"footwear products converted", guestsConverted:"guest shoe sizes converted", checkin:"Check-in", queue:"Queue", checkIn:"Check in", checkedIn:"Checked in", peopleIn:"People in", walkIn:"Walk-in", bringing:"Bringing", justThem:"Just them", undoCheckin:"Undo check-in", checkedInToast:"{name} checked in", fs_notArrived:"Not here", fs_waiting:"Waiting", fs_styling:"Styling", fs_pulling:"Pulling", fs_trying:"Trying on", fs_done:"Done", station:"Station", stnFree:"Available", callNext:"Call next", queueEmpty:"No one waiting", callTo:"{name} → Station {n}", waitingFor:"waiting", pulledLc:"pulled", picked:"picked", queueHelp:"Order is by check-in time. When a station frees up, call the next person.", yourTurn:"now styling", start:"Start", thisIpad:"This iPad is", stationsLbl:"Styling stations (iPads)", hide:"Hide", unhide:"Unhide", hiddenBadge:"Hidden", onlyHidden:"Only hidden", hideFromGuests:"Hide from guests", hideHelp:"Hidden products never show on the guest screen. Staff can still hand them out below.", givePersonally:"Hand out personally", give:"Give", giveHelp:"Adds it to the guest as a gift: marked as taking home, doesn't count against their allowance.", given:"Given", giftBadge:"Gift", g_men:"Men", g_women:"Women", g_kids:"Kids", g_unisex:"Unisex", gender:"Gender", available:"available", soldOut:"Sold out", inLookbook:"In lookbook", takeHome:"to take home", leftToTake:"left to pick", allTaken:"all picked", inLookbookLc:"in lookbook", allowHelp:"Add as many pieces as you like to try on. Your allowance is how many you take home.", lbHelp:"Try on as much as you like — then Keep up to your allowance per category.", limitReached:"Limit reached", limitToast:"{cat}: allowance reached. Return one to keep another.",
   lookbook:"My Lookbook", lookbookEmpty:"Your lookbook is empty. Tap products to add them.",
   addToLookbook:"Add to lookbook", selectSize:"Select size", yourSize:"Your size", allocFull:"You've reached your {cat} allocation",
   added:"Added to your lookbook", removed:"Removed", sendStylists:"Send to stylists", sent:"Sent to the stylists. They're pulling your pieces.",
@@ -352,7 +359,7 @@ const T = {
   noGuests:"Aún no hay invitados. Importa la lista en Admin.", noProducts:"Aún no hay productos. Importa el inventario en Admin.",
   hi:"Hola", buildLook:"Arma tu lookbook. Toca un producto para agregarlo.",
   all:"Todo", footwear:"Calzado", tops:"Tops", bottoms:"Bottoms", jackets:"Chamarras", hoodies:"Sudaderas", accessories:"Accesorios",
-  search:"Buscar", allSizes:"Todas", mySizes:"Mis tallas", styling:"Styling", toCm:"Calzado → CM", toCmQ:"¿Convertir todas las tallas de calzado y las tallas de calzado de invitados de US a CM (tabla Nike MX)? Productos de mujer usan la fila de mujer.", footwearConverted:"productos de calzado convertidos", guestsConverted:"tallas de invitados convertidas", checkin:"Check-in", queue:"Fila", checkIn:"Registrar", checkedIn:"Registrados", peopleIn:"Personas", walkIn:"Sin registro", bringing:"Acompañantes", justThem:"Solo", undoCheckin:"Deshacer registro", checkedInToast:"{name} registrado", fs_notArrived:"No ha llegado", fs_waiting:"En espera", fs_styling:"Con stylist", fs_pulling:"Surtiendo", fs_trying:"Probándose", fs_done:"Listo", station:"Estación", stnFree:"Disponible", callNext:"Llamar siguiente", queueEmpty:"Nadie en espera", callTo:"{name} → Estación {n}", waitingFor:"esperando", pulledLc:"surtido", picked:"elegidas", queueHelp:"El orden es por hora de llegada. Cuando se libere una estación, llama al siguiente.", yourTurn:"con stylist", start:"Empezar", thisIpad:"Este iPad es", stationsLbl:"Estaciones de styling (iPads)", hide:"Ocultar", unhide:"Mostrar", hiddenBadge:"Oculto", onlyHidden:"Solo ocultos", hideFromGuests:"Ocultar a invitados", hideHelp:"Los productos ocultos no aparecen en la pantalla de invitados. El staff puede entregarlos abajo.", givePersonally:"Entregar en persona", give:"Entregar", giveHelp:"Se agrega al invitado como regalo: se marca para llevar y no cuenta en su asignación.", given:"Entregado", giftBadge:"Regalo", g_men:"Hombre", g_women:"Mujer", g_kids:"Niños", g_unisex:"Unisex", gender:"Género", available:"disponibles", soldOut:"Agotado", inLookbook:"En lookbook", takeHome:"para llevar", leftToTake:"por elegir", allTaken:"completo", inLookbookLc:"en lookbook", allowHelp:"Agrega todas las piezas que quieras probarte. Tu asignación es lo que te llevas a casa.", lbHelp:"Pruébate todo lo que quieras y luego elige Me lo llevo hasta tu asignación por categoría.", limitReached:"Límite alcanzado", limitToast:"{cat}: asignación completa. Devuelve una para llevarte otra.",
+  search:"Buscar", allSizes:"Todas", mySizes:"Mis tallas", styling:"Styling", waiver:"Carta responsiva", fullName:"Nombre completo", signHere:"Firma aquí", clear:"Borrar", agree:"Leí y acepto los términos.", back:"Atrás", next:"Siguiente", idPhoto:"Foto de ID", idTitle:"Foto de identificación", idHelp:"Toca abajo para tomar una foto del frente de la identificación. Que se lean el nombre y la foto.", takePhoto:"Tomar foto", retake:"Repetir", saving:"Guardando", waiverErr:"No se pudo guardar la responsiva", waiverSigned:"Responsiva", waiverPending:"Responsiva pendiente", idPending:"ID pendiente", view:"Ver", completeWaiver:"Responsiva e ID", nextWaiver:"Siguiente: responsiva", signedBy:"Firmó", noWaiver:"Sin responsiva", waiverText:"Texto de la responsiva", resign:"Firmar de nuevo", signedLc:"firmadas", requireWaiver:"Pedir responsiva firmada al registrar", requireId:"Pedir foto de ID al registrar", waiverHelp:"Déjalo vacío para usar el texto default. Variables: {name}, {event}, {date}. Que legal revise el texto antes del evento. Firmas e IDs se guardan en privado: solo el staff con sesión puede verlos.", toCm:"Calzado → CM", toCmQ:"¿Convertir todas las tallas de calzado y las tallas de calzado de invitados de US a CM (tabla Nike MX)? Productos de mujer usan la fila de mujer.", footwearConverted:"productos de calzado convertidos", guestsConverted:"tallas de invitados convertidas", checkin:"Check-in", queue:"Fila", checkIn:"Registrar", checkedIn:"Registrados", peopleIn:"Personas", walkIn:"Sin registro", bringing:"Acompañantes", justThem:"Solo", undoCheckin:"Deshacer registro", checkedInToast:"{name} registrado", fs_notArrived:"No ha llegado", fs_waiting:"En espera", fs_styling:"Con stylist", fs_pulling:"Surtiendo", fs_trying:"Probándose", fs_done:"Listo", station:"Estación", stnFree:"Disponible", callNext:"Llamar siguiente", queueEmpty:"Nadie en espera", callTo:"{name} → Estación {n}", waitingFor:"esperando", pulledLc:"surtido", picked:"elegidas", queueHelp:"El orden es por hora de llegada. Cuando se libere una estación, llama al siguiente.", yourTurn:"con stylist", start:"Empezar", thisIpad:"Este iPad es", stationsLbl:"Estaciones de styling (iPads)", hide:"Ocultar", unhide:"Mostrar", hiddenBadge:"Oculto", onlyHidden:"Solo ocultos", hideFromGuests:"Ocultar a invitados", hideHelp:"Los productos ocultos no aparecen en la pantalla de invitados. El staff puede entregarlos abajo.", givePersonally:"Entregar en persona", give:"Entregar", giveHelp:"Se agrega al invitado como regalo: se marca para llevar y no cuenta en su asignación.", given:"Entregado", giftBadge:"Regalo", g_men:"Hombre", g_women:"Mujer", g_kids:"Niños", g_unisex:"Unisex", gender:"Género", available:"disponibles", soldOut:"Agotado", inLookbook:"En lookbook", takeHome:"para llevar", leftToTake:"por elegir", allTaken:"completo", inLookbookLc:"en lookbook", allowHelp:"Agrega todas las piezas que quieras probarte. Tu asignación es lo que te llevas a casa.", lbHelp:"Pruébate todo lo que quieras y luego elige Me lo llevo hasta tu asignación por categoría.", limitReached:"Límite alcanzado", limitToast:"{cat}: asignación completa. Devuelve una para llevarte otra.",
   lookbook:"Mi Lookbook", lookbookEmpty:"Tu lookbook está vacío. Toca productos para agregarlos.",
   addToLookbook:"Agregar al lookbook", selectSize:"Elige talla", yourSize:"Tu talla", allocFull:"Llegaste a tu límite de {cat}",
   added:"Agregado a tu lookbook", removed:"Eliminado", sendStylists:"Enviar a stylists", sent:"Enviado. El equipo está preparando tus piezas.",
@@ -828,6 +835,97 @@ function productModalHTML(id){
 }
 
 
+
+/* ============ WAIVER ============ */
+// Placeholder text only — have Nike / Optimist legal replace it in Admin → Waiver before the event.
+const WAIVER_DEFAULT = {
+ en:"PARTICIPANT RELEASE AND CONSENT — {event}\n\nI, {name}, voluntarily attend this event on {date}.\n\n1. Image release. I consent to being photographed and filmed during the event and grant the organizers and the brand the right to use my name, image, likeness and voice in any media, worldwide, without further compensation.\n\n2. Products. Any products I receive are a gift with no obligation to post, promote or endorse, unless agreed separately in writing. Products may not be resold.\n\n3. Conduct and risk. I will follow staff instructions and accept responsibility for my personal belongings. I release the organizers from claims arising from my attendance, except where caused by their negligence.\n\n4. Identification. I confirm I am of legal age and consent to a photo of my ID being taken to verify my identity. It will be stored securely and used only for this event.\n\n5. Privacy. My personal data will be handled under the organizer's privacy notice.\n\nBy signing below I confirm I have read and accept these terms.",
+ es:"CARTA RESPONSIVA Y CONSENTIMIENTO — {event}\n\nYo, {name}, asisto voluntariamente a este evento el {date}.\n\n1. Uso de imagen. Acepto ser fotografiado(a) y grabado(a) durante el evento y autorizo a los organizadores y a la marca a usar mi nombre, imagen, semejanza y voz en cualquier medio, a nivel mundial, sin compensación adicional.\n\n2. Productos. Los productos que reciba son un obsequio sin obligación de publicar, promover o recomendar, salvo acuerdo por escrito. Los productos no pueden revenderse.\n\n3. Conducta y riesgo. Seguiré las indicaciones del staff y soy responsable de mis pertenencias. Libero a los organizadores de reclamaciones derivadas de mi asistencia, salvo las causadas por su negligencia.\n\n4. Identificación. Confirmo que soy mayor de edad y acepto que se tome una foto de mi identificación para verificar mi identidad. Se guardará de forma segura y solo se usará para este evento.\n\n5. Privacidad. Mis datos personales se tratarán conforme al aviso de privacidad del organizador.\n\nAl firmar confirmo que leí y acepto estos términos."
+};
+function waiverText(g){
+  const raw = (LANG==="es" ? S.config.waiverEs : S.config.waiverEn) || WAIVER_DEFAULT[LANG] || WAIVER_DEFAULT.en;
+  return raw.replace(/\{name\}/g, g.name||"").replace(/\{event\}/g, S.config.eventName||"").replace(/\{date\}/g, new Date().toLocaleDateString(LANG==="es"?"es-MX":"en-US",{year:"numeric",month:"long",day:"numeric"}));
+}
+const needsWaiver = g => S.config.waiverOn!==false && !(g.waiver && g.waiver.signedAt);
+const needsIdPhoto = g => S.config.idOn!==false && !(g.waiver && g.waiver.idPath);
+// Signature pad: plain canvas + pointer events, scaled for retina screens.
+function initSigPad(){
+  const c = $("#sig"); if(!c || c.dataset.ready) return; c.dataset.ready="1";
+  const r = c.getBoundingClientRect(), dpr = window.devicePixelRatio||1;
+  c.width = Math.round(r.width*dpr); c.height = Math.round(r.height*dpr);
+  const x = c.getContext("2d"); x.scale(dpr,dpr); x.lineWidth=2.4; x.lineCap="round"; x.lineJoin="round"; x.strokeStyle="#111";
+  let down=false, last=null;
+  const pt = e => { const b=c.getBoundingClientRect(); return [e.clientX-b.left, e.clientY-b.top]; };
+  c.addEventListener("pointerdown", e=>{ e.preventDefault(); c.setPointerCapture(e.pointerId); down=true; last=pt(e); x.beginPath(); x.arc(last[0],last[1],1.1,0,Math.PI*2); x.fillStyle="#111"; x.fill(); S.modal.signed=true; $("#sig-ok") && ($("#sig-ok").disabled=!canSubmitSig()); });
+  c.addEventListener("pointermove", e=>{ if(!down) return; e.preventDefault(); const p=pt(e); x.beginPath(); x.moveTo(last[0],last[1]); x.lineTo(p[0],p[1]); x.stroke(); last=p; });
+  const up = ()=>{ down=false; }; c.addEventListener("pointerup",up); c.addEventListener("pointercancel",up); c.addEventListener("pointerleave",up);
+}
+function canSubmitSig(){ const n=$("#sig-name"); return !!(S.modal && S.modal.signed && n && n.value.trim().length>1 && $("#sig-agree") && $("#sig-agree").checked); }
+function sigBlob(){ const c=$("#sig"); return new Promise(r=>{
+  // flatten on white so the PNG reads well anywhere
+  const o=document.createElement("canvas"); o.width=c.width; o.height=c.height; const x=o.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,o.width,o.height); x.drawImage(c,0,0);
+  o.toBlob(b=>r(b),"image/png"); }); }
+async function prepIdPhoto(file){
+  try{ const bmp=await createImageBitmap(file); const max=1800, sc=Math.min(1,max/Math.max(bmp.width,bmp.height));
+    const c=document.createElement("canvas"); c.width=Math.round(bmp.width*sc); c.height=Math.round(bmp.height*sc); c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(b=>r(b||file),"image/jpeg",0.85)); }catch(e){ return file; }
+}
+function waiverStepHTML(g){
+  return '<div class="mbody wv"><div class="eyebrow">'+esc(t("waiver"))+' · '+esc(g.name)+'</div>'+
+    '<div class="wv-text" data-scroll="wv">'+esc(waiverText(g)).replace(/\n/g,"<br>")+'</div>'+
+    '<label class="fl">'+esc(t("fullName"))+'<input class="input" id="sig-name" value="'+esc(S.modal.signName!=null?S.modal.signName:g.name)+'" autocomplete="off"></label>'+
+    '<div class="row" style="justify-content:space-between"><span class="eyebrow">'+esc(t("signHere"))+'</span><button class="link" data-act="sigClear">'+esc(t("clear"))+'</button></div>'+
+    '<canvas id="sig" class="sigpad"></canvas>'+
+    '<label class="row small" style="gap:10px"><input type="checkbox" id="sig-agree"> '+esc(t("agree"))+'</label>'+
+    '<div class="row"><button class="btn ghost" data-act="ciBack">'+esc(t("back"))+'</button><span class="spacer"></span><button class="btn" id="sig-ok" data-act="sigNext" disabled>'+esc(t("next"))+' →</button></div></div>';
+}
+function idStepHTML(g){
+  const prev = S.modal.idUrl;
+  return '<div class="mbody wv"><div class="eyebrow">'+esc(t("idPhoto"))+' · '+esc(g.name)+'</div><h2>'+esc(t("idTitle"))+'</h2><p class="small muted">'+esc(t("idHelp"))+'</p>'+
+    '<label class="idshot">'+(prev?'<img src="'+esc(prev)+'" alt="">':'<span class="idshot-ph">📷<br>'+esc(t("takePhoto"))+'</span>')+
+      '<input type="file" accept="image/*" capture="environment" class="hidden" data-change="idFile"></label>'+
+    '<div class="row"><button class="btn ghost" data-act="ciBack">'+esc(t("back"))+'</button><span class="spacer"></span>'+
+    (prev?'<label class="btn ghost" style="cursor:pointer">'+esc(t("retake"))+'<input type="file" accept="image/*" capture="environment" class="hidden" data-change="idFile"></label>':'')+
+    '<button class="btn" data-act="ciFinish" '+(prev?"":"disabled")+'>'+esc(S.guests[S.modal.id].checkedInAt?t("save"):t("checkIn"))+'</button></div></div>';
+}
+async function finishCheckin(){
+  const m=S.modal; const g=S.guests[m.id]; if(!g) return;
+  const party = m.party!=null ? m.party : (+g.party||0);
+  const btn=$("[data-act=ciFinish]")||$("#sig-ok"); if(btn){ btn.disabled=true; btn.textContent=t("saving")+"…"; }
+  try{
+    const ts=now(); const waiver = {...(g.waiver||{})};
+    if(m.sig){ waiver.sigPath = await S.priv.upload(g.id+"/"+ts+"-signature.png", m.sig); waiver.signedAt=ts; waiver.signedName=m.signName||g.name; waiver.lang=LANG; waiver.text=m.waiverText; }
+    if(m.idBlob){ waiver.idPath = await S.priv.upload(g.id+"/"+ts+"-id.jpg", m.idBlob); waiver.idAt=ts; }
+    const patch = {party, waiver};
+    if(!g.checkedInAt) patch.checkedInAt=ts;
+    S.modal=null; renderModal(true); S.ciQ="";
+    await w(()=>gDoc(g.id).update(patch),"guest");
+    toast(t("checkedInToast",{name:g.name}));
+  }catch(e){ toast(t("waiverErr")+": "+(e.message||e)); if(btn){ btn.disabled=false; btn.textContent=t("checkIn"); } }
+}
+function nextCheckinStep(){
+  const m=S.modal, g=S.guests[m.id];
+  const order=["party"]; if(S.config.waiverOn!==false && (needsWaiver(g)||m.redo)) order.push("waiver"); if(S.config.idOn!==false && (needsIdPhoto(g)||m.redo)) order.push("id");
+  const i=order.indexOf(m.step||"party");
+  if(i<order.length-1){ m.step=order[i+1]; renderModal(true); if(m.step==="waiver") setTimeout(initSigPad,30); }
+  else finishCheckin();
+}
+async function viewWaiver(id){
+  const g=S.guests[id]; if(!g||!g.waiver) return;
+  let sig="", idp="";
+  try{ if(g.waiver.sigPath) sig=await S.priv.url(g.waiver.sigPath); if(g.waiver.idPath) idp=await S.priv.url(g.waiver.idPath); }catch(e){ toast(e.message); }
+  openModal({type:"waiverView",id,sig,idp});
+}
+function waiverViewHTML(m){
+  const g=S.guests[m.id]; if(!g) return ""; const wv=g.waiver||{};
+  return '<div class="mbody wv"><div class="eyebrow">'+esc(t("waiver"))+'</div><h2>'+esc(g.name)+'</h2>'+
+    '<p class="small muted">'+(wv.signedAt?esc(t("signedBy"))+' '+esc(wv.signedName||g.name)+' · '+esc(new Date(wv.signedAt).toLocaleString()):esc(t("noWaiver")))+'</p>'+
+    (m.sig?'<img class="wv-img" src="'+esc(m.sig)+'" alt="signature">':'')+
+    (m.idp?'<div class="eyebrow" style="margin-top:6px">'+esc(t("idPhoto"))+'</div><img class="wv-img" src="'+esc(m.idp)+'" alt="ID">':'')+
+    (wv.text?'<details><summary class="small">'+esc(t("waiverText"))+'</summary><div class="wv-text" style="max-height:240px">'+esc(wv.text).replace(/\n/g,"<br>")+'</div></details>':'')+
+    '<div class="row"><button class="btn ghost sm" data-act="ciRedo" data-id="'+esc(g.id)+'">'+esc(t("resign"))+'</button><span class="spacer"></span><button class="btn sm" data-act="closeModal">OK</button></div></div>';
+}
+
 /* ============ CHECK-IN + QUEUE ============ */
 // Flow stages: notArrived → waiting (checked in) → styling (at a station iPad) → pulling → trying → done
 const FLOW = ["waiting","styling","pulling","trying","done"];
@@ -875,19 +973,26 @@ function checkinHTML(){
   h += '<div class="ci-list">'+list.map(g=>{
     const st=flowStage(g);
     return '<button class="ci-row '+(g.checkedInAt?"in":"")+'" data-act="ciOpen" data-id="'+esc(g.id)+'"><div style="min-width:0"><div class="n">'+esc(g.name)+(g.party?' <span class="party">+'+g.party+'</span>':'')+'</div><div class="small muted">'+esc(g.role||"")+'</div></div>'+
-      (g.checkedInAt?'<div class="ci-r"><span class="badge solid">'+esc(t("fs_"+st))+'</span><span class="small muted">'+esc(new Date(g.checkedInAt).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}))+'</span></div>':'<span class="btn sm">'+esc(t("checkIn"))+'</span>')+'</button>';
+      (g.checkedInAt?'<div class="ci-r"><span>'+((S.config.waiverOn!==false && !(g.waiver&&g.waiver.signedAt)) || (S.config.idOn!==false && !(g.waiver&&g.waiver.idPath)) ? '<span class="badge">'+esc(t("waiverPending"))+'</span> ':'')+'<span class="badge solid">'+esc(t("fs_"+st))+'</span></span><span class="small muted">'+esc(new Date(g.checkedInAt).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}))+'</span></div>':'<span class="btn sm">'+esc(t("checkIn"))+'</span>')+'</button>';
   }).join("")+'</div></div>';
   return h;
 }
 function ciModalHTML(id){
   const g=S.guests[id]; if(!g) return "";
-  const party = S.modal.party!=null ? S.modal.party : (+g.party||0);
+  const m=S.modal;
+  if(m.step==="waiver") return waiverStepHTML(g);
+  if(m.step==="id") return idStepHTML(g);
+  const party = m.party!=null ? m.party : (+g.party||0);
+  const wv = g.waiver||{};
+  const status = (S.config.waiverOn!==false ? (wv.signedAt?'<span class="badge solid">✓ '+esc(t("waiverSigned"))+'</span>':'<span class="badge">'+esc(t("waiverPending"))+'</span>') : '')+
+                 (S.config.idOn!==false ? (wv.idPath?' <span class="badge solid">✓ ID</span>':' <span class="badge">'+esc(t("idPending"))+'</span>') : '');
+  const pending = needsWaiver(g) || needsIdPhoto(g);
   return '<div class="mbody" style="display:grid;gap:18px"><div><div class="eyebrow">'+esc(g.role||t("guest"))+'</div><h2 style="margin-top:6px">'+esc(g.name)+'</h2>'+
-    (g.notes?'<p class="small" style="margin-top:6px">'+esc(g.notes)+'</p>':'')+'</div>'+
+    (g.notes?'<p class="small" style="margin-top:6px">'+esc(g.notes)+'</p>':'')+'<div style="margin-top:10px">'+status+(wv.signedAt||wv.idPath?' <button class="link" data-act="viewWaiver" data-id="'+esc(g.id)+'">'+esc(t("view"))+'</button>':'')+'</div></div>'+
     '<div><div class="eyebrow" style="margin-bottom:8px">'+esc(t("bringing"))+'</div><div class="party-pick">'+[0,1,2,3,4].map(n=>'<button class="'+(party===n?"on":"")+'" data-act="ciParty" data-v="'+n+'">'+(n?"+"+n:esc(t("justThem")))+'</button>').join("")+'</div></div>'+
     (g.checkedInAt
-      ? '<div class="row"><button class="link" data-act="ciUndo" data-id="'+esc(g.id)+'">'+esc(t("undoCheckin"))+'</button><span class="spacer"></span><button class="btn" data-act="ciSave" data-id="'+esc(g.id)+'">'+esc(t("save"))+'</button></div>'
-      : '<button class="btn block" style="height:56px;font-size:17px" data-act="ciDo" data-id="'+esc(g.id)+'">'+esc(t("checkIn"))+(party?' · +'+party:'')+'</button>')+'</div>';
+      ? '<div class="row"><button class="link" data-act="ciUndo" data-id="'+esc(g.id)+'">'+esc(t("undoCheckin"))+'</button><span class="spacer"></span>'+(pending?'<button class="btn ghost" data-act="ciNext">'+esc(t("completeWaiver"))+'</button> ':'')+'<button class="btn" data-act="ciSave" data-id="'+esc(g.id)+'">'+esc(t("save"))+'</button></div>'
+      : '<button class="btn block" style="height:56px;font-size:17px" data-act="ciNext">'+(pending?esc(t("nextWaiver"))+' →':esc(t("checkIn"))+(party?' · +'+party:''))+'</button>')+'</div>';
 }
 
 function queueHTML(){
@@ -1007,6 +1112,13 @@ function adminHTML(){
      '<label class="fl">'+esc(t("stationsLbl"))+'<input class="input" id="cfg-st" data-change="cfgStations" type="number" min="1" max="12" value="'+stationCount()+'"></label></div>'+
      '<div><div class="fl" style="margin-bottom:6px">'+esc(t("defaultAlloc"))+'</div><div class="form-grid" style="grid-template-columns:repeat(3,1fr)">'+
      CATS.map(k=>'<label class="fl">'+esc(t(k))+'<input class="input" type="number" min="0" id="cfg-a-'+k+'" data-change="cfgAlloc" data-k="'+k+'" value="'+(+c.alloc[k]||0)+'"></label>').join("")+'</div></div></div></section>';
+  // Waiver
+  h += '<section class="sec"><div class="sec-h"><h3>'+esc(t("waiver"))+'</h3><span class="small muted">'+Object.values(S.guests).filter(g=>g.waiver&&g.waiver.signedAt).length+' '+esc(t("signedLc"))+'</span></div>'+
+     '<div class="row" style="gap:22px;flex-wrap:wrap;margin-bottom:14px"><label class="row small" style="gap:8px"><input type="checkbox" data-change="cfgWaiverOn" '+(c.waiverOn!==false?"checked":"")+'> <b>'+esc(t("requireWaiver"))+'</b></label>'+
+     '<label class="row small" style="gap:8px"><input type="checkbox" data-change="cfgIdOn" '+(c.idOn!==false?"checked":"")+'> <b>'+esc(t("requireId"))+'</b></label></div>'+
+     '<p class="small muted" style="margin-bottom:10px">'+esc(t("waiverHelp"))+'</p>'+
+     '<div class="two"><label class="fl">'+esc(t("waiverText"))+' (EN)<textarea class="input" id="cfg-wv-en" data-change="cfgWaiverEn" style="min-height:180px" placeholder="'+esc(WAIVER_DEFAULT.en.slice(0,120))+'…">'+esc(c.waiverEn||"")+'</textarea></label>'+
+     '<label class="fl">'+esc(t("waiverText"))+' (ES)<textarea class="input" id="cfg-wv-es" data-change="cfgWaiverEs" style="min-height:180px" placeholder="'+esc(WAIVER_DEFAULT.es.slice(0,120))+'…">'+esc(c.waiverEs||"")+'</textarea></label></div></section>';
   // Import
   h += '<section class="sec"><div class="sec-h"><h3>'+esc(t("importData"))+'</h3><span class="spacer"></span>'+
      (true?'<button class="btn ghost sm" data-act="tplInv">↓ '+esc(t("dlInvTpl"))+'</button><button class="btn ghost sm" data-act="tplGuest">↓ '+esc(t("dlGuestTpl"))+'</button><button class="btn sm" data-act="exportReport">↓ '+esc(t("exportReport"))+'</button>':'')+'</div>'+
@@ -1052,11 +1164,12 @@ function importBox(kind){
 /* ============ Modals ============ */
 function openModal(m){ S.modal=m; renderModal(); }
 function closeModal(){ S.modal=null; renderModal(); }
-function renderModal(){
+function renderModal(force){
   const root = $("#modal-root"); const m = S.modal;
   if(!m){ root.innerHTML=""; root.dataset.key=""; return; }
+  if(!force && m.type==="ci" && (m.step==="waiver"||m.step==="id") && root.firstChild) return;
   // keep modal content stable while typing
-  if(root.firstChild && root.contains(document.activeElement) && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  if(!force && root.firstChild && root.contains(document.activeElement) && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
   let inner="", narrow=false;
   if(m.type==="product") inner = productModalHTML(m.id);
   else if(m.type==="confirm"){ narrow=true; inner='<div class="mbody"><h3 style="margin:6px 30px 20px 0">'+esc(m.text)+'</h3><div class="row" style="justify-content:flex-end"><button class="btn ghost sm" data-act="closeModal">'+esc(t("cancel"))+'</button><button class="btn sm" data-act="confirmYes">'+esc(t("confirm"))+'</button></div></div>'; }
@@ -1064,7 +1177,8 @@ function renderModal(){
   else if(m.type==="editProduct") inner = editProductHTML(m.id);
   else if(m.type==="editGuest"){ narrow=true; inner = editGuestHTML(m.id); }
   else if(m.type==="swap"){ narrow=true; inner = swapHTML(m.id); }
-  else if(m.type==="ci"){ narrow=true; inner = ciModalHTML(m.id); }
+  else if(m.type==="ci"){ narrow=!(m.step==="waiver"||m.step==="id"); inner = ciModalHTML(m.id); }
+  else if(m.type==="waiverView"){ inner = waiverViewHTML(m); }
   else if(m.type==="result"){ narrow=true; inner='<div class="mbody"><h3 style="margin-bottom:12px">'+esc(m.title)+'</h3><div class="small" style="white-space:pre-wrap;max-height:50vh;overflow:auto">'+esc(m.text)+'</div><div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn sm" data-act="closeModal">OK</button></div></div>'; }
   if(!inner){ S.modal=null; root.innerHTML=""; return; }
   const keep={}; root.querySelectorAll("input[id],select[id],textarea[id]").forEach(el=>{ keep[el.id]= el.type==="checkbox"?el.checked:el.value; });
@@ -1224,7 +1338,14 @@ const handlers = {
     await w(()=>kDoc(id).set({guestId:gid,sku:p.id,size,cat:p.category,status:"kept",gift:true,createdAt:ts,updatedAt:ts,decidedAt:ts}),"pick");
     toast(t("given")+" — "+(S.guests[gid]||{}).name);
   },
-  ciOpen: el=>openModal({type:"ci",id:el.dataset.id,party:null}),
+  ciOpen: el=>openModal({type:"ci",id:el.dataset.id,party:null,step:"party"}),
+  ciNext: ()=>nextCheckinStep(),
+  ciBack: ()=>{ const m=S.modal; m.step = m.step==="id" && S.config.waiverOn!==false && (needsWaiver(S.guests[m.id])||m.redo) ? "waiver" : "party"; m.signed=false; renderModal(true); if(m.step==="waiver") setTimeout(initSigPad,30); },
+  sigClear: ()=>{ const c=$("#sig"); if(!c) return; c.getContext("2d").clearRect(0,0,c.width,c.height); S.modal.signed=false; $("#sig-ok").disabled=true; },
+  sigNext: async ()=>{ if(!canSubmitSig()) return; const m=S.modal; m.signName=$("#sig-name").value.trim(); m.waiverText=waiverText({...S.guests[m.id], name:m.signName}); m.sig=await sigBlob(); nextCheckinStep(); },
+  ciFinish: ()=>finishCheckin(),
+  ciRedo: el=>openModal({type:"ci",id:el.dataset.id,party:null,step:"party",redo:true}),
+  viewWaiver: el=>viewWaiver(el.dataset.id),
   ciParty: el=>{ S.modal.party=+el.dataset.v; renderModal(); },
   ciDo: async el=>{ const id=el.dataset.id, party=S.modal.party!=null?S.modal.party:(+(S.guests[id]||{}).party||0); closeModal(); S.ciQ="";
     await w(()=>gDoc(id).update({checkedInAt:now(), party}),"guest"); toast(t("checkedInToast",{name:(S.guests[id]||{}).name||""})); },
@@ -1260,13 +1381,16 @@ document.addEventListener("input", ev=>{
   if(el.id==="q-gname"){ S.gq=el.value; render(); }
   if(el.id==="q-adm"){ S.admQ=el.value; render(); }
   if(el.id==="q-ci"){ S.ciQ=el.value; render(); }
+  if(el.id==="sig-name"){ const b=$("#sig-ok"); if(b) b.disabled=!canSubmitSig(); }
 });
 document.addEventListener("keydown", ev=>{
   if(ev.key==="Escape" && S.modal) closeModal();
   if(ev.key==="Enter" && ev.target.id==="pin-in") handlers.pinOk();
 });
 document.addEventListener("change", async ev=>{
-  const el=ev.target; const k=el.dataset.change; if(!k) return;
+  const el=ev.target;
+  if(el.id==="sig-agree"){ const b=$("#sig-ok"); if(b) b.disabled=!canSubmitSig(); }
+  const k=el.dataset.change; if(!k) return;
   const id=el.dataset.id;
   if(k==="rack") await w(()=>gDoc(id).update({rack:el.value.trim()}),"rack");
   if(k==="cfgName") await saveCfg({eventName:el.value.trim()});
@@ -1277,8 +1401,13 @@ document.addEventListener("change", async ev=>{
   if(k==="gAlloc"){ const v=Math.max(0,parseInt(el.value,10)||0); await w(()=>gDoc(id).update({alloc:{[el.dataset.k]:v}}),"guest"); }
   if(k==="admMissing"){ S.admMissing=el.checked; render(); }
   if(k==="admHidden"){ S.admHidden=el.checked; render(); }
+  if(k==="cfgWaiverOn") await saveCfg({waiverOn:el.checked});
+  if(k==="cfgIdOn") await saveCfg({idOn:el.checked});
+  if(k==="cfgWaiverEn") await saveCfg({waiverEn:el.value});
+  if(k==="cfgWaiverEs") await saveCfg({waiverEs:el.value});
   if(k==="bulkFiles") await bulkImages([...el.files]);
   if(k==="prodFile" && el.files[0]) await setProductImage(id, el.files[0]);
+  if(k==="idFile" && el.files[0] && S.modal){ const b=await prepIdPhoto(el.files[0]); S.modal.idBlob=b; if(S.modal.idUrl) URL.revokeObjectURL(S.modal.idUrl); S.modal.idUrl=URL.createObjectURL(b); renderModal(true); }
 });
 async function saveCfg(patch){ S.config={...S.config,...patch}; const c={...S.config}; await w(()=>cfgDoc().set(c),"settings"); render(); }
 
@@ -1588,8 +1717,8 @@ async function exportReport(){
   const inv=[["SKU","Product","Category","Color","Size","Stock","Reserved","Kept","Available"]];
   sortedProducts().forEach(p=>Object.keys(p.sizes||{}).sort(sizeSort).forEach(s=>{ const k=p.id+"|"+s; inv.push([p.sku,p.name,T.en[p.category],p.color||"",s,p.sizes[s]||0,res[k]||0,kept[k]||0,availOf(p,s,res)]); }));
   XLSX.utils.book_append_sheet(wb, sheet(inv,[14,30,12,16,8,8,9,8,10]),"Inventory");
-  const sum=[["Guest","Role","Status",...CATS.map(c=>T.en[c]+" (kept/alloc)")]];
-  sortedGuests().forEach(g=>{ const a=allocOf(g); const ps=picksOf(g.id); sum.push([g.name,g.role||"",T.en[guestStage(g)]||guestStage(g),...CATS.map(c=>ps.filter(p=>p.cat===c&&p.status==="kept").length+" / "+a[c])]); });
+  const sum=[["Guest","Role","Status","Checked in","Party","Waiver signed","Signed as","ID photo",...CATS.map(c=>T.en[c]+" (kept/alloc)")]];
+  sortedGuests().forEach(g=>{ const a=allocOf(g); const ps=picksOf(g.id); sum.push([g.name,g.role||"",T.en[guestStage(g)]||guestStage(g), g.checkedInAt?new Date(g.checkedInAt).toLocaleString():"", g.party?"+"+g.party:"", g.waiver&&g.waiver.signedAt?new Date(g.waiver.signedAt).toLocaleString():"", (g.waiver&&g.waiver.signedName)||"", g.waiver&&g.waiver.idPath?"Yes":"",...CATS.map(c=>ps.filter(p=>p.cat===c&&p.status==="kept").length+" / "+a[c])]); });
   XLSX.utils.book_append_sheet(wb, sheet(sum,[22,16,12,16,12,14,14,14,18]),"Guests");
   const d=new Date(); await saveWorkbook(wb, "seeding-report-"+d.toISOString().slice(0,10)+".xlsx");
 }
@@ -1659,8 +1788,15 @@ function makeSupaAssets(sb){
     return {id:path, url:imageUrl(path)};
   }};
 }
+// Waiver signatures and ID photos go to a PRIVATE bucket; staff view them through short-lived signed links.
+function makeSupaPrivate(sb){
+  return {
+    upload: async (path, blob)=>{ const {error}=await sb.storage.from("waivers").upload(path, blob, {contentType:blob.type||"image/jpeg", upsert:true}); if(error) throw new Error(error.message); return path; },
+    url: async path=>{ const {data,error}=await sb.storage.from("waivers").createSignedUrl(path, 600); if(error) throw new Error(error.message); return data.signedUrl; },
+  };
+}
 function startData(){
-  S.db = makeSupaDB(S.sb); S.assets = makeSupaAssets(S.sb);
+  S.db = makeSupaDB(S.sb); S.assets = makeSupaAssets(S.sb); S.priv = makeSupaPrivate(S.sb);
   subscribe(); render();
   setTimeout(()=>{ if(S.view!=="guest" && S.config.pin && !S.unlocked){ const v=S.view; S.view="guest"; history.replaceState(null,"","#styling"); go(v); } },1500);
 }
@@ -1675,6 +1811,7 @@ async function boot(){
     // Local demo mode: no backend configured (e.g. opened as a file). Data lives in this tab only.
     S.local=true; S.db=makeMockDB(); S.connected=true;
     S.assets={upload:async b=>{ const u=URL.createObjectURL(b); return {id:"local:"+u,url:u}; }};
+    { const mem={}; S.priv={upload:async(path,b)=>{ mem[path]=URL.createObjectURL(b); return path; }, url:async path=>mem[path]||""}; }
     subscribe(); return;
   }
   S.cfg=cfg;

@@ -35,3 +35,17 @@ create policy "product images public read"  on storage.objects for select using 
 create policy "product images staff insert" on storage.objects for insert to authenticated with check (bucket_id = 'product-images');
 create policy "product images staff update" on storage.objects for update to authenticated using (bucket_id = 'product-images');
 create policy "product images staff delete" on storage.objects for delete to authenticated using (bucket_id = 'product-images');
+
+-- Waivers: signatures and ID photos (PRIVATE — staff open them through short-lived signed links).
+insert into storage.buckets (id, name, public)
+values ('waivers', 'waivers', false)
+on conflict (id) do update set public = false;
+
+drop policy if exists "waivers staff read" on storage.objects;
+drop policy if exists "waivers staff insert" on storage.objects;
+drop policy if exists "waivers staff update" on storage.objects;
+drop policy if exists "waivers staff delete" on storage.objects;
+create policy "waivers staff read"   on storage.objects for select to authenticated using (bucket_id = 'waivers');
+create policy "waivers staff insert" on storage.objects for insert to authenticated with check (bucket_id = 'waivers');
+create policy "waivers staff update" on storage.objects for update to authenticated using (bucket_id = 'waivers');
+create policy "waivers staff delete" on storage.objects for delete to authenticated using (bucket_id = 'waivers');
