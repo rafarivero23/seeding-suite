@@ -351,7 +351,7 @@ const T = {
   forGuests:"For", qty:"Qty", size:"Size", sku:"SKU", product:"Product", color:"Color", category:"Category", stock:"Stock", reserved:"Reserved", kept:"Kept",
   guestsLbl:"Guests", itemsToPull:"Items to pull", onRackLbl:"On rack", takingHome:"Taking home",
   changeSize:"Change size", reopen:"Reopen", sizes:"Sizes", top:"Top", bottom:"Bottom", shoe:"Shoe", items:"items",
-  eventSettings:"Event", eventName:"Event name", defaultAlloc:"Default allocation per guest", genderNotSet:"Gender not set", allocHelp:"Guests use the Men or Women row based on their gender (from the guest Excel or Edit guest). Numbers typed for a specific guest in the Guest list always win.", staffPin:"Staff PIN (locks Back of House & Admin on guest iPads)",
+  eventSettings:"Event", eventName:"Event name", defaultAlloc:"Default allocation per guest", genderNotSet:"Gender not set", pickGender:"Are you shopping Women's or Men's?", noAllowance:"No allowance is set for this guest yet — you can browse, and staff can set it in Admin → Guest list.", allocHelp:"Guests use the Men or Women row based on their gender (from the guest Excel or Edit guest). Numbers typed for a specific guest in the Guest list always win.", staffPin:"Staff PIN (locks Back of House & Admin on guest iPads)",
   importData:"Import", inventoryFile:"Inventory Excel", guestFile:"Guest list Excel", replaceAll:"Replace all", mergeUpdate:"Add / update",
   importBtn:"Import", templates:"Templates", dlInvTpl:"Inventory template", dlGuestTpl:"Guest template", exportReport:"Export report",
   images:"Product images", imagesHelp:"Drop images named by SKU (e.g. DD1391-100.jpg) to match automatically. Or open a product to paste an image copied from Nike.com.",
@@ -389,7 +389,7 @@ const T = {
   forGuests:"Para", qty:"Cant.", size:"Talla", sku:"SKU", product:"Producto", color:"Color", category:"Categoría", stock:"Stock", reserved:"Apartado", kept:"Entregado",
   guestsLbl:"Invitados", itemsToPull:"Piezas por surtir", onRackLbl:"En rack", takingHome:"Se lo llevan",
   changeSize:"Cambiar talla", reopen:"Reabrir", sizes:"Tallas", top:"Top", bottom:"Bottom", shoe:"Calzado", items:"piezas",
-  eventSettings:"Evento", eventName:"Nombre del evento", defaultAlloc:"Asignación por invitado (default)", genderNotSet:"Sin género", allocHelp:"Cada invitado usa la fila Hombre o Mujer según su género (del Excel de invitados o Editar invitado). Los números escritos para un invitado en la Lista de invitados siempre tienen prioridad.", staffPin:"PIN de staff (bloquea Bodega y Admin en iPads de invitados)",
+  eventSettings:"Evento", eventName:"Nombre del evento", defaultAlloc:"Asignación por invitado (default)", genderNotSet:"Sin género", pickGender:"¿Buscas producto de Mujer o de Hombre?", noAllowance:"Este invitado aún no tiene asignación; puedes ver el producto y el staff la puede poner en Admin → Lista de invitados.", allocHelp:"Cada invitado usa la fila Hombre o Mujer según su género (del Excel de invitados o Editar invitado). Los números escritos para un invitado en la Lista de invitados siempre tienen prioridad.", staffPin:"PIN de staff (bloquea Bodega y Admin en iPads de invitados)",
   importData:"Importar", inventoryFile:"Excel de inventario", guestFile:"Excel de invitados", replaceAll:"Reemplazar todo", mergeUpdate:"Agregar / actualizar",
   importBtn:"Importar", templates:"Plantillas", dlInvTpl:"Plantilla inventario", dlGuestTpl:"Plantilla invitados", exportReport:"Exportar reporte",
   images:"Imágenes de producto", imagesHelp:"Arrastra imágenes nombradas por SKU (ej. DD1391-100.jpg) para asignarlas solas. O abre un producto y pega una imagen copiada de Nike.com.",
@@ -736,8 +736,15 @@ function guestHTML(){
   let h = '<div class="shop"><main class="shop-main">';
   h += '<div class="hello"><div><div class="eyebrow">'+esc(t("welcome"))+'</div><h1 style="margin-top:6px">'+esc(t("hi"))+', '+esc(first)+'.</h1><p class="muted" style="margin-top:8px">'+esc(t("buildLook"))+'</p></div>'+
        '<button class="btn ghost sm" data-act="switchGuest">'+esc(t("switchGuest"))+'</button></div>';
+  const allocTotal = CATS.reduce((x,c)=>x+allocOf(g)[c],0);
+  const gd = normGender(g.gender);
+  if(!allocTotal && gd!=="men" && gd!=="women"){
+    h += '<div class="notice" style="margin-bottom:16px"><b>'+esc(t("pickGender"))+'</b><div class="row" style="margin-top:10px;gap:8px"><button class="btn sm" data-act="setGuestGender" data-v="women">'+esc(t("g_women"))+'</button><button class="btn sm" data-act="setGuestGender" data-v="men">'+esc(t("g_men"))+'</button></div></div>';
+  } else if(!allocTotal){
+    h += '<div class="notice" style="margin-bottom:16px">'+esc(t("noAllowance"))+'</div>';
+  }
   h += '<p class="small muted" style="margin:-6px 0 10px">'+esc(t("allowHelp"))+'</p>'+allowanceHTML(g);
-  h += productBrowserHTML(g, {});
+  h += productBrowserHTML(g, {allCats: !allocTotal});
   h += '</main>';
   h += '<aside class="shop-side '+(S.lbOpen?"open":"")+'">'+lookbookHTML(g, myPicks)+'</aside>';
   const cnt = myPicks.filter(p=>HOLD.includes(p.status)).length;
@@ -1511,6 +1518,7 @@ const handlers = {
   delivered: el=>w(()=>gDoc(el.dataset.id).update({deliveredAt:now()}),"guest"),
   undeliver: el=>w(()=>gDoc(el.dataset.id).update({deliveredAt:null}),"guest"),
   backToTrying: el=>w(()=>gDoc(el.dataset.id).update({completedAt:null, deliveredAt:null}),"guest"),
+  setGuestGender: el=>{ const g=S.guests[S.activeGuest]; if(!g) return; S.genderF=el.dataset.v; w(()=>gDoc(g.id).update({gender:el.dataset.v}),"guest"); },
   replayLogo: ()=>{ S.logoStart=now(); render(); },
   signOut: async ()=>{ try{ await S.sb.auth.signOut(); }catch(e){} location.reload(); },
   tplInv: ()=>downloadTemplate("inv"),
