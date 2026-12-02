@@ -135,6 +135,11 @@ textarea.input{height:auto;padding:10px 12px;min-height:80px}
 .lb-cat.full .lb-cat-r b{background:var(--black);color:#fff;padding:1px 6px;border-radius:3px}
 .wrap.wide{max-width:1800px}
 .ci-list{display:grid;gap:8px}
+.alloc-tbl{border-collapse:collapse;width:100%}
+.alloc-tbl th{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600;text-align:left;padding:4px 4px 6px}
+.alloc-tbl tbody th{font-size:12px;letter-spacing:0;text-transform:none;color:var(--ink);white-space:nowrap;padding-right:10px}
+.alloc-tbl td{padding:3px}
+.alloc-tbl input{text-align:center;min-width:44px}
 .cur-talent{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px;border:1px solid var(--line);border-radius:6px;background:var(--soft);margin-bottom:12px}
 select.input.cur-sel{width:auto;flex:0 1 420px;min-width:220px;font-size:18px;font-weight:600;height:44px}
 .cur-meta{font-size:13px;color:var(--ink2);margin-left:6px}
@@ -344,7 +349,7 @@ const T = {
   forGuests:"For", qty:"Qty", size:"Size", sku:"SKU", product:"Product", color:"Color", category:"Category", stock:"Stock", reserved:"Reserved", kept:"Kept",
   guestsLbl:"Guests", itemsToPull:"Items to pull", onRackLbl:"On rack", takingHome:"Taking home",
   changeSize:"Change size", reopen:"Reopen", sizes:"Sizes", top:"Top", bottom:"Bottom", shoe:"Shoe", items:"items",
-  eventSettings:"Event", eventName:"Event name", defaultAlloc:"Default allocation per guest", staffPin:"Staff PIN (locks Back of House & Admin on guest iPads)",
+  eventSettings:"Event", eventName:"Event name", defaultAlloc:"Default allocation per guest", genderNotSet:"Gender not set", allocHelp:"Guests use the Men or Women row based on their gender (from the guest Excel or Edit guest). Numbers typed for a specific guest in the Guest list always win.", staffPin:"Staff PIN (locks Back of House & Admin on guest iPads)",
   importData:"Import", inventoryFile:"Inventory Excel", guestFile:"Guest list Excel", replaceAll:"Replace all", mergeUpdate:"Add / update",
   importBtn:"Import", templates:"Templates", dlInvTpl:"Inventory template", dlGuestTpl:"Guest template", exportReport:"Export report",
   images:"Product images", imagesHelp:"Drop images named by SKU (e.g. DD1391-100.jpg) to match automatically. Or open a product to paste an image copied from Nike.com.",
@@ -356,7 +361,7 @@ const T = {
   clearAllQ:"Delete ALL products, guests and lookbooks? This cannot be undone.",
   importing:"Importing", imported:"Imported", rowsSkipped:"rows skipped", matched:"matched", unmatched:"not matched",
   enterPin:"Staff PIN", wrongPin:"Wrong PIN", unlock:"Unlock",
-  noDb:"Can't reach the database. Check the Supabase settings in Vercel.", login:"Staff sign in", email:"Email", password:"Password", signIn:"Sign in", signOut:"Sign out", badLogin:"Wrong email or password", fetchNike:"Fetch names & images from Nike.com", fetchNikeHelp:"Fills in missing product names, colorways and images from Nike by SKU. Anything not found can be dropped or pasted below.", namesLbl:"Names filled", found:"found", notFound:"not found", connecting:"Connecting…", localMode:"Local demo — data is not shared",
+  noDb:"Can't reach the database. Check the Supabase settings in Vercel.", login:"Staff sign in", email:"Email", password:"Password", signIn:"Sign in", signOut:"Sign out", badLogin:"Wrong email or password", fetchNike:"Fetch names & images from Nike.com", fetchNikeHelp:"Fills in missing product names, colorways and images from Nike by SKU. Anything not found can be dropped or pasted below.", namesLbl:"Names filled", catsUpdated:"Categories updated", recheckCats:"Categories from Nike.com", recheckQ:"Look up every product on nike.com and set Footwear / Tops / Bottoms / Jackets / Hoodies / Accessories from Nike's product type? Products whose category you changed by hand are left alone.", found:"found", notFound:"not found", connecting:"Connecting…", localMode:"Local demo — data is not shared",
   readOnly:"You have view-only access, so changes won't save.", noAssets:"Image storage isn't available.",
   sizesStock:"Sizes & stock (e.g. S=2, M=4, L=3)", newProduct:"Product", waiting:"Not started", shopping:"Shopping", submitted:"Submitted", inFitting:"Fitting", done:"Done",
   pickListHelp:"Everything requested, grouped for pulling. Marking a line pulls it for every guest listed.",
@@ -382,7 +387,7 @@ const T = {
   forGuests:"Para", qty:"Cant.", size:"Talla", sku:"SKU", product:"Producto", color:"Color", category:"Categoría", stock:"Stock", reserved:"Apartado", kept:"Entregado",
   guestsLbl:"Invitados", itemsToPull:"Piezas por surtir", onRackLbl:"En rack", takingHome:"Se lo llevan",
   changeSize:"Cambiar talla", reopen:"Reabrir", sizes:"Tallas", top:"Top", bottom:"Bottom", shoe:"Calzado", items:"piezas",
-  eventSettings:"Evento", eventName:"Nombre del evento", defaultAlloc:"Asignación por invitado (default)", staffPin:"PIN de staff (bloquea Bodega y Admin en iPads de invitados)",
+  eventSettings:"Evento", eventName:"Nombre del evento", defaultAlloc:"Asignación por invitado (default)", genderNotSet:"Sin género", allocHelp:"Cada invitado usa la fila Hombre o Mujer según su género (del Excel de invitados o Editar invitado). Los números escritos para un invitado en la Lista de invitados siempre tienen prioridad.", staffPin:"PIN de staff (bloquea Bodega y Admin en iPads de invitados)",
   importData:"Importar", inventoryFile:"Excel de inventario", guestFile:"Excel de invitados", replaceAll:"Reemplazar todo", mergeUpdate:"Agregar / actualizar",
   importBtn:"Importar", templates:"Plantillas", dlInvTpl:"Plantilla inventario", dlGuestTpl:"Plantilla invitados", exportReport:"Exportar reporte",
   images:"Imágenes de producto", imagesHelp:"Arrastra imágenes nombradas por SKU (ej. DD1391-100.jpg) para asignarlas solas. O abre un producto y pega una imagen copiada de Nike.com.",
@@ -394,7 +399,7 @@ const T = {
   clearAllQ:"¿Borrar TODOS los productos, invitados y lookbooks? No se puede deshacer.",
   importing:"Importando", imported:"Importado", rowsSkipped:"filas omitidas", matched:"asignadas", unmatched:"sin coincidencia",
   enterPin:"PIN de staff", wrongPin:"PIN incorrecto", unlock:"Desbloquear",
-  noDb:"No se puede conectar a la base de datos. Revisa la configuración de Supabase en Vercel.", login:"Acceso staff", email:"Email", password:"Contraseña", signIn:"Entrar", signOut:"Cerrar sesión", badLogin:"Email o contraseña incorrectos", fetchNike:"Traer nombres e imágenes de Nike.com", fetchNikeHelp:"Completa nombres, colores e imágenes faltantes desde Nike por SKU. Lo que no encuentre se puede arrastrar o pegar abajo.", namesLbl:"Nombres completados", found:"encontradas", notFound:"no encontradas", connecting:"Conectando…", localMode:"Demo local — los datos no se comparten",
+  noDb:"No se puede conectar a la base de datos. Revisa la configuración de Supabase en Vercel.", login:"Acceso staff", email:"Email", password:"Contraseña", signIn:"Entrar", signOut:"Cerrar sesión", badLogin:"Email o contraseña incorrectos", fetchNike:"Traer nombres e imágenes de Nike.com", fetchNikeHelp:"Completa nombres, colores e imágenes faltantes desde Nike por SKU. Lo que no encuentre se puede arrastrar o pegar abajo.", namesLbl:"Nombres completados", catsUpdated:"Categorías actualizadas", recheckCats:"Categorías desde Nike.com", recheckQ:"¿Buscar cada producto en nike.com y asignar Calzado / Tops / Bottoms / Chamarras / Sudaderas / Accesorios según el tipo de producto de Nike? Los productos que cambiaste a mano no se tocan.", found:"encontradas", notFound:"no encontradas", connecting:"Conectando…", localMode:"Demo local — los datos no se comparten",
   readOnly:"Tienes acceso de solo lectura; los cambios no se guardarán.", noAssets:"El almacenamiento de imágenes no está disponible.",
   sizesStock:"Tallas y stock (ej. S=2, M=4, L=3)", newProduct:"Producto", waiting:"Sin iniciar", shopping:"Eligiendo", submitted:"Enviado", inFitting:"Probador", done:"Listo",
   pickListHelp:"Todo lo solicitado, agrupado para surtir. Marcar una línea la surte para todos los invitados listados.",
@@ -601,7 +606,13 @@ function reservedMap(){ // sku|size -> count
 function availOf(prod, size, res){ res=res||reservedMap(); return Math.max(0,((prod.sizes||{})[size]||0) - (res[prod.id+"|"+size]||0)); }
 function totalAvail(prod, res){ res=res||reservedMap(); return Object.keys(prod.sizes||{}).reduce((a,s)=>a+availOf(prod,s,res),0); }
 function totalStock(prod){ return Object.values(prod.sizes||{}).reduce((a,b)=>a+(+b||0),0); }
-function allocOf(g){ const a={}; CATS.forEach(c=>{ const v = g && g.alloc && g.alloc[c]; a[c] = (v===0||v)? +v : (+S.config.alloc[c]||0); }); return a; }
+// Default allowance depends on the guest's gender (Men / Women); a per-guest number always wins.
+function defaultAllocFor(g){
+  const gd = normGender(g && g.gender);
+  const d = gd==="women" ? S.config.allocWomen : gd==="men" ? S.config.allocMen : null;
+  return d || S.config.alloc || {};
+}
+function allocOf(g){ const a={}; const d=defaultAllocFor(g); CATS.forEach(c=>{ const v = g && g.alloc && g.alloc[c]; a[c] = (v===0||v)? +v : (+(d[c]!=null?d[c]:S.config.alloc[c])||0); }); return a; }
 // Allocation counts only what the guest is taking home (Keep). The lookbook itself is unlimited.
 function usedOf(gid){ const u={}; CATS.forEach(c=>u[c]=0); picksOf(gid).forEach(p=>{ if(p.status==="kept" && !p.gift) u[p.cat]=(u[p.cat]||0)+1; }); return u; }
 function lbCountOf(gid){ const u={}; CATS.forEach(c=>u[c]=0); picksOf(gid).forEach(p=>{ if(HOLD.includes(p.status)) u[p.cat]=(u[p.cat]||0)+1; }); return u; }
@@ -1221,8 +1232,11 @@ function adminHTML(){
      '<label class="fl">'+esc(t("eventName"))+'<input class="input" id="cfg-name" data-change="cfgName" value="'+esc(c.eventName||"")+'"></label>'+
      '<label class="fl">'+esc(t("staffPin"))+'<input class="input" id="cfg-pin" data-change="cfgPin" inputmode="numeric" maxlength="8" value="'+esc(c.pin||"")+'" placeholder="—"></label>'+
      '<label class="fl">'+esc(t("stationsLbl"))+'<input class="input" id="cfg-st" data-change="cfgStations" type="number" min="1" max="12" value="'+stationCount()+'"></label></div>'+
-     '<div><div class="fl" style="margin-bottom:6px">'+esc(t("defaultAlloc"))+'</div><div class="form-grid" style="grid-template-columns:repeat(3,1fr)">'+
-     CATS.map(k=>'<label class="fl">'+esc(t(k))+'<input class="input" type="number" min="0" id="cfg-a-'+k+'" data-change="cfgAlloc" data-k="'+k+'" value="'+(+c.alloc[k]||0)+'"></label>').join("")+'</div></div></div></section>';
+     '<div><div class="fl" style="margin-bottom:6px">'+esc(t("defaultAlloc"))+'</div>'+
+     '<table class="alloc-tbl"><thead><tr><th></th>'+CATS.map(k=>'<th>'+esc(t(k))+'</th>').join("")+'</tr></thead><tbody>'+
+     [["men",t("g_men"),c.allocMen||c.alloc],["women",t("g_women"),c.allocWomen||c.alloc],["any",t("genderNotSet"),c.alloc]].map(([gk,lbl,vals])=>'<tr><th>'+esc(lbl)+'</th>'+
+       CATS.map(k=>'<td><input class="input sm" type="number" min="0" id="cfg-a-'+gk+'-'+k+'" data-change="cfgAlloc" data-g="'+gk+'" data-k="'+k+'" value="'+(+(vals||{})[k]||0)+'"></td>').join("")+'</tr>').join("")+
+     '</tbody></table><p class="small muted" style="margin-top:8px">'+esc(t("allocHelp"))+'</p></div></div></section>';
   // Waiver
   h += '<section class="sec"><div class="sec-h"><h3>'+esc(t("waiver"))+'</h3><span class="small muted">'+Object.values(S.guests).filter(g=>g.waiver&&g.waiver.signedAt).length+' '+esc(t("signedLc"))+'</span></div>'+
      '<div class="row" style="gap:22px;flex-wrap:wrap;margin-bottom:14px"><label class="row small" style="gap:8px"><input type="checkbox" data-change="cfgWaiverOn" '+(c.waiverOn!==false?"checked":"")+'> <b>'+esc(t("requireWaiver"))+'</b></label>'+
@@ -1238,7 +1252,7 @@ function adminHTML(){
      '</section>';
   // Images
   h += '<section class="sec"><div class="sec-h"><h3>'+esc(t("images"))+'</h3><span class="badge '+(missing?"":"grey")+'">'+missing+' '+esc(t("missingImages"))+'</span></div>'+
-     (S.assets? '<div class="row" style="margin-bottom:14px;flex-wrap:wrap"><button class="btn ghost sm" data-act="toCm" '+(S.busy||!(prods.some(p=>p.category==="footwear"&&p.sizeUnit!=="cm"&&p.gender!=="kids")||Object.values(S.guests).some(g=>g.shoeSize&&g.shoeUnit!=="cm"))?"disabled":"")+'>'+esc(t("toCm"))+'</button> <button class="btn sm" data-act="fetchNike" '+(S.busy||!(missing||prods.some(needsLookup))?"disabled":"")+'>'+esc(t("fetchNike"))+'</button><span class="small muted" style="flex:1;min-width:240px">'+esc(t("fetchNikeHelp"))+'</span></div>'+(S.busy?'<div style="margin:-4px 0 14px"><div class="small" style="margin-bottom:6px">'+esc(S.busy.label)+' — '+S.busy.done+' / '+S.busy.total+'</div><div class="bar"><i style="width:'+(S.busy.total?Math.round(S.busy.done/S.busy.total*100):0)+'%"></i></div></div>':'')+'<p class="small muted" style="margin-bottom:12px">'+esc(t("imagesHelp"))+'</p><div class="drop" id="bulk-drop">'+esc(t("dropHere"))+' <label class="link" style="cursor:pointer">'+esc(t("browse"))+'<input type="file" accept="image/*" multiple class="hidden" data-change="bulkFiles"></label></div>'
+     (S.assets? '<div class="row" style="margin-bottom:14px;flex-wrap:wrap"><button class="btn ghost sm" data-act="toCm" '+(S.busy||!(prods.some(p=>p.category==="footwear"&&p.sizeUnit!=="cm"&&p.gender!=="kids")||Object.values(S.guests).some(g=>g.shoeSize&&g.shoeUnit!=="cm"))?"disabled":"")+'>'+esc(t("toCm"))+'</button>  <button class="btn ghost sm" data-act="recheckCats" '+(S.busy||!prods.length?"disabled":"")+'>'+esc(t("recheckCats"))+'</button> <button class="btn sm" data-act="fetchNike" '+(S.busy||!(missing||prods.some(needsLookup))?"disabled":"")+'>'+esc(t("fetchNike"))+'</button><span class="small muted" style="flex:1;min-width:240px">'+esc(t("fetchNikeHelp"))+'</span></div>'+(S.busy?'<div style="margin:-4px 0 14px"><div class="small" style="margin-bottom:6px">'+esc(S.busy.label)+' — '+S.busy.done+' / '+S.busy.total+'</div><div class="bar"><i style="width:'+(S.busy.total?Math.round(S.busy.done/S.busy.total*100):0)+'%"></i></div></div>':'')+'<p class="small muted" style="margin-bottom:12px">'+esc(t("imagesHelp"))+'</p><div class="drop" id="bulk-drop">'+esc(t("dropHere"))+' <label class="link" style="cursor:pointer">'+esc(t("browse"))+'<input type="file" accept="image/*" multiple class="hidden" data-change="bulkFiles"></label></div>'
               : '<p class="small muted">'+esc(t("noAssets"))+'</p>')+'</section>';
   // Inventory table
   let fp = prods; if(S.admQ){ const q=norm(S.admQ); fp=fp.filter(p=>norm(p.name+" "+p.sku+" "+p.color).includes(q)); } if(S.admMissing) fp=fp.filter(p=>!p.imageId); if(S.admHidden) fp=fp.filter(p=>p.hidden);
@@ -1255,7 +1269,7 @@ function adminHTML(){
   h += '<section class="sec"><div class="sec-h"><h3>'+esc(t("guestList"))+'</h3><span class="muted small">'+gs.length+'</span><span class="spacer"></span><button class="btn ghost sm" data-act="addGuest">+ '+esc(t("addGuest"))+'</button></div>';
   if(!gs.length) h += '<div class="empty small">'+esc(t("noGuests"))+'</div>';
   else h += '<div class="tblwrap" data-scroll="gst"><table class="tbl"><thead><tr><th>'+t("name")+'</th><th>'+t("top")+'</th><th>'+t("bottom")+'</th><th>'+t("shoe")+'</th>'+CATS.map(k=>'<th title="'+esc(t(k))+'">'+esc(t(k).slice(0,4))+'.</th>').join("")+'<th>'+t("status")+'</th><th></th></tr></thead><tbody>'+
-     gs.map(g=>{ const a=allocOf(g), u=usedOf(g.id); return '<tr><td><b>'+esc(g.name)+'</b><div class="muted">'+esc(g.role||"")+'</div></td>'+
+     gs.map(g=>{ const a=allocOf(g), u=usedOf(g.id); const gd=normGender(g.gender); return '<tr><td><b>'+esc(g.name)+'</b><div class="muted">'+esc([g.role, gd&&gd!=="unisex"?t("g_"+gd):""].filter(Boolean).join(" · "))+'</div></td>'+
        ['topSize','bottomSize','shoeSize'].map(f=>'<td><input class="input sm" style="width:58px" id="g-'+esc(g.id)+'-'+f+'" data-change="gField" data-id="'+esc(g.id)+'" data-f="'+f+'" value="'+esc(g[f]||"")+'"></td>').join("")+
        CATS.map(k=>'<td><input class="input sm allocin" type="number" min="0" id="g-'+esc(g.id)+'-a-'+k+'" data-change="gAlloc" data-id="'+esc(g.id)+'" data-k="'+k+'" value="'+a[k]+'" title="'+u[k]+' used"></td>').join("")+
        '<td><span class="badge">'+esc(t(guestStage(g)))+'</span></td><td style="white-space:nowrap"><button class="btn ghost xs" data-act="editGuest" data-id="'+esc(g.id)+'">'+esc(t("edit"))+'</button> <button class="link" data-act="resetGuest" data-id="'+esc(g.id)+'">'+esc(t("resetLook"))+'</button></td></tr>'; }).join("")+'</tbody></table></div>';
@@ -1324,6 +1338,7 @@ function editGuestHTML(id){
   return '<div class="mbody" style="display:grid;gap:12px"><h3>'+esc(id?g.name:t("addGuest"))+'</h3>'+
     '<label class="fl">'+esc(t("name"))+'<input class="input" id="eg-name" value="'+esc(g.name)+'"></label>'+
     '<label class="fl">'+esc(t("role"))+'<input class="input" id="eg-role" value="'+esc(g.role||"")+'"></label>'+
+    '<label class="fl">'+esc(t("gender"))+'<select class="input" id="eg-gender">'+[["",""],["men",t("g_men")],["women",t("g_women")]].map(([v,l])=>'<option value="'+v+'" '+(normGender(g.gender)===v?"selected":"")+'>'+esc(l||"—")+'</option>').join("")+'</select></label>'+
     '<div class="form-grid" style="grid-template-columns:repeat(3,1fr)"><label class="fl">'+esc(t("top"))+'<input class="input" id="eg-top" value="'+esc(g.topSize||"")+'"></label><label class="fl">'+esc(t("bottom"))+'<input class="input" id="eg-bottom" value="'+esc(g.bottomSize||"")+'"></label><label class="fl">'+esc(t("shoe"))+'<input class="input" id="eg-shoe" value="'+esc(g.shoeSize||"")+'"></label></div>'+
     '<label class="fl">'+esc(t("notes"))+'<textarea class="input" id="eg-notes">'+esc(g.notes||"")+'</textarea></label>'+
     '<div class="row">'+(id?'<button class="link" data-act="deleteGuest" data-id="'+esc(id)+'">'+esc(t("del"))+'</button>':'')+'<span class="spacer"></span><button class="btn sm" data-act="saveGuest" data-id="'+esc(id||"")+'">'+esc(t("save"))+'</button></div></div>';
@@ -1418,6 +1433,7 @@ const handlers = {
   editProduct: el=>openModal({type:"editProduct",id:el.dataset.id}),
   saveProduct: async el=>{ const id=el.dataset.id; const patch={name:$("#ep-name").value.trim(),color:$("#ep-color").value.trim(),category:$("#ep-cat").value,gender:$("#ep-gender").value,hidden:$("#ep-hidden").checked,sizes:parseSizesText($("#ep-sizes").value)};
     document.activeElement && document.activeElement.blur(); closeModal();
+    if(patch.category!==S.products[id].category) patch.catSource="manual";
     const doc={...S.products[id], ...patch, updatedAt:now()}; delete doc.id; delete doc._localUrl; await w(()=>pDoc(id).set(doc),"product"); toast(t("saved")); },
   deleteProduct: el=>ask(t("deleteQ"), ()=>w(()=>pDoc(el.dataset.id).delete(),"product")),
   removeImage: async el=>{ const id=el.dataset.id; await w(()=>pDoc(id).update({imageId:null}),"product"); render(); },
@@ -1425,7 +1441,7 @@ const handlers = {
   editGuest: el=>openModal({type:"editGuest",id:el.dataset.id}),
   saveGuest: async el=>{ const id=el.dataset.id||rid(); const name=$("#eg-name").value.trim(); if(!name) return;
     const base = S.guests[id] ? {...S.guests[id]} : {alloc:{},createdAt:now()}; delete base.id;
-    const doc={...base,name,role:$("#eg-role").value.trim(),topSize:$("#eg-top").value.trim(),bottomSize:$("#eg-bottom").value.trim(),shoeSize:$("#eg-shoe").value.trim(),notes:$("#eg-notes").value.trim()};
+    const doc={...base,name,role:$("#eg-role").value.trim(),gender:$("#eg-gender").value,topSize:$("#eg-top").value.trim(),bottomSize:$("#eg-bottom").value.trim(),shoeSize:$("#eg-shoe").value.trim(),notes:$("#eg-notes").value.trim()};
     if(S.modal && S.modal.walkIn){ doc.checkedInAt=now(); doc.party=0; }
     document.activeElement && document.activeElement.blur(); closeModal(); await w(()=>gDoc(id).set(doc),"guest"); toast(t("saved")); },
   deleteGuest: el=>ask(t("deleteQ"), async ()=>{ const id=el.dataset.id; for(const p of picksOf(id)) await w(()=>kDoc(p.id).delete()); await w(()=>gDoc(id).delete(),"guest"); }),
@@ -1438,6 +1454,7 @@ const handlers = {
     S.busy={label:t("clearAll"),done:0,total:all.length}; render(); for(const r of all){ await w(()=>r.delete()); S.busy.done++; render(); } S.busy=null; render(); }),
   import: el=>doImport(el.dataset.v),
   fetchNike: ()=>fetchNikeImages(),
+  recheckCats: ()=>ask(t("recheckQ"), ()=>fetchNikeImages("recheck")),
   sizeF: el=>{ const v=el.dataset.v;
     if(v==="all"){ S.sizeMine=false; S.sizeSel=[]; }
     else if(v==="mine"){ S.sizeMine=!S.sizeMine; }
@@ -1524,7 +1541,8 @@ document.addEventListener("change", async ev=>{
   if(k==="cfgName") await saveCfg({eventName:el.value.trim()});
   if(k==="cfgPin") await saveCfg({pin:el.value.trim()});
   if(k==="cfgStations") await saveCfg({stations:Math.max(1,Math.min(12,parseInt(el.value,10)||3))});
-  if(k==="cfgAlloc"){ const a={...S.config.alloc}; a[el.dataset.k]=Math.max(0,parseInt(el.value,10)||0); await saveCfg({alloc:a}); }
+  if(k==="cfgAlloc"){ const key = el.dataset.g==="men"?"allocMen":el.dataset.g==="women"?"allocWomen":"alloc";
+    const a={...(S.config[key]||S.config.alloc)}; a[el.dataset.k]=Math.max(0,parseInt(el.value,10)||0); await saveCfg({[key]:a}); }
   if(k==="gField") await w(()=>gDoc(id).update({[el.dataset.f]:el.value.trim()}),"guest");
   if(k==="gAlloc"){ const v=Math.max(0,parseInt(el.value,10)||0); await w(()=>gDoc(id).update({alloc:{[el.dataset.k]:v}}),"guest"); }
   if(k==="admMissing"){ S.admMissing=el.checked; render(); }
@@ -1592,28 +1610,32 @@ async function bulkImages(files){
   openModal({type:"result",title:t("images"),text:ok+" "+t("matched")+(miss.length?"\n"+miss.length+" "+t("unmatched")+":\n"+miss.join("\n"):"")});
 }
 
+// Category from Nike's product type ("Men's Pullover Hoodie", "Women's Shorts", "Men's Shoes"…). Order matters.
 function catFromText(txt){
-  const x = String(txt||"");
-  if(/(shoe|sneaker|tenis|zapat|boot|slide|sandal|cleat|trainer|running shoe|dunk|air max|air force|jordan \d|pegasus|vomero)/i.test(x) && !/(sock|calcet)/i.test(x)) return "footwear";
-  if(/(hood|sudadera|crew|sweatshirt|pullover)/i.test(x)) return "hoodies";
-  if(/(jacket|chamarra|chaqueta|vest|chaleco|windrunner|parka|coat|anorak|puffer|full-zip|full zip)/i.test(x)) return "jackets";
-  if(/(pant|short|jogger|legging|tight|pantal|skirt|falda|bottom)/i.test(x)) return "bottoms";
-  if(/(cap|hat|gorra|bag|backpack|mochila|sock|calcet|glove|headband|beanie|bottle|ball|balon|belt|visor|sleeve)/i.test(x)) return "accessories";
-  if(/(top|tee|t-shirt|shirt|playera|polo|jersey|tank|bra|long-sleeve|long sleeve|crop)/i.test(x)) return "tops";
+  let x = " "+String(txt||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")+" ";
+  x = x.replace(/short[- ]sleeve/g,"ss-top").replace(/long[- ]sleeve/g,"ls-top");
+  if(/\b(socks?|bags?|backpacks?|duffel|tote|caps?|hats?|beanie|headbands?|gloves?|bottles?|balls?|belts?|visor|arm ?sleeves?|wristbands?|calcetas?|calcetines|gorras?|mochilas?|guantes|bucket hat|lanyard|keychain)\b/.test(x)) return "accessories";
+  if(/\b(shoes?|sneakers?|boots?|slides?|sandals?|cleats?|trainers?|clogs?|mules?|slippers?|tenis|zapatos?|zapatillas?|botas?)\b/.test(x)) return "footwear";
+  if(/\b(jackets?|parkas?|anoraks?|coats?|vests?|gilet|windbreaker|windrunner|puffer|shell|chamarras?|chaquetas?|chalecos?|rompevientos)\b/.test(x)) return "jackets";
+  if(/\b(hoodies?|hooded|sweatshirts?|crew|crewneck|pullover|sudaderas?)\b/.test(x)) return "hoodies";
+  if(/\b(pants?|shorts?|joggers?|leggings?|tights|skirts?|skorts?|trousers|cargos?|sweatpants|pantalon\w*|faldas?|mallas?|bermudas?)\b/.test(x)) return "bottoms";
+  if(/\b(tops?|ss-top|ls-top|tees?|t-shirts?|shirts?|polos?|jerseys?|tanks?|bras?|bodysuits?|crop|singlet|playeras?|camisetas?|blusas?)\b/.test(x)) return "tops";
+  if(/(dunk|air max|air force|pegasus|vomero|jordan \d|cortez|blazer|vaporfly|alphafly)/.test(x)) return "footwear";
   return "";
 }
 const needsInfo = p => !p.name || norm(p.name)===norm(p.sku);
-const needsLookup = p => needsInfo(p) || !p.gender;
+const needsLookup = p => needsInfo(p) || !p.gender || !['nike','manual'].includes(p.catSource);
 // Fills in missing product names (and colorway/category) and missing images from nike.com, 4 products at a time.
 async function fetchNikeImages(only, prefix){
   const list = (only||Object.values(S.products).filter(p=>!p.imageId || needsLookup(p)));
+  if(only==="recheck"){ return fetchNikeImages(Object.values(S.products).filter(p=>p.catSource!=="manual").map(p=>({...p, force:true}))); }
   if(!list.length) return;
-  let ok=0, named=0; const miss=[];
+  let ok=0, named=0, catsChanged=0; const miss=[];
   S.busy={label:t("fetchNike"),done:0,total:list.length}; render();
   const queue = list.slice();
   async function worker(){
     while(queue.length){
-      const p0 = queue.shift(); const p = S.products[p0.id] || p0;
+      const p0 = queue.shift(); const p = {...(S.products[p0.id] || p0), ...(p0.force?{catSource:null}:{}), id:p0.id};
       if(needsLookup(p)){ const fullInfo = needsInfo(p);
         try{
           const r = await fetch("/api/nike-info?sku="+encodeURIComponent(p.sku));
@@ -1621,9 +1643,15 @@ async function fetchNikeImages(only, prefix){
             const name = info.name && info.subtitle && !info.name.toLowerCase().includes(info.subtitle.toLowerCase()) ? info.name+" — "+info.subtitle : info.name;
             const patch = {};
             const gd = normGender((info.subtitle||"")+" "+info.name); if(gd) patch.gender = gd; else if(!p.gender) patch.gender = "unisex";
-            if(fullInfo){ patch.name=name; if(info.color) patch.color = info.color;
-              const c = catFromText(info.name+" "+(info.subtitle||"")); if(c) patch.category = c; named++; }
-            await w(()=>pDoc(p.id).update(patch)); }
+            if(fullInfo){ patch.name=name; if(info.color) patch.color = info.color; named++; }
+            const c = catFromText(info.subtitle) || catFromText(info.name);
+            if(c && p.catSource!=="manual"){ if(c!==p.category) catsChanged++; patch.category=c; patch.catSource="nike"; }
+            const gdNow = patch.gender || p.gender;
+            if((patch.category||p.category)==="footwear" && p.sizeUnit!=="cm" && gdNow!=="kids"){
+              // becomes footwear → sizes to CM (whole-doc write so old US keys disappear)
+              const cur=S.products[p.id]||p; const doc={...cur, ...patch, sizes:convertSizesToCm(cur.sizes,gdNow), sizeUnit:"cm"}; delete doc.id;
+              await w(()=>pDoc(p.id).set(doc));
+            } else await w(()=>pDoc(p.id).update(patch)); }
         }catch(e){}
       }
       if(!p.imageId && S.assets){
@@ -1642,7 +1670,7 @@ async function fetchNikeImages(only, prefix){
   }
   await Promise.all([worker(),worker(),worker(),worker()]);
   S.busy=null; render();
-  openModal({type:"result",title:prefix?t("imported"):t("fetchNike"),text:(prefix?prefix+"\n\n":"")+t("namesLbl")+": "+named+"\n"+t("images")+": "+ok+" "+t("found")+(miss.length?"\n"+miss.length+" "+t("notFound")+":\n"+miss.join("\n"):"")});
+  openModal({type:"result",title:prefix?t("imported"):t("fetchNike"),text:(prefix?prefix+"\n\n":"")+t("namesLbl")+": "+named+"\n"+t("catsUpdated")+": "+catsChanged+"\n"+t("images")+": "+ok+" "+t("found")+(miss.length?"\n"+miss.length+" "+t("notFound")+":\n"+miss.join("\n"):"")});
 }
 /* ============ Excel import / export ============ */
 const INV_FIELDS = {
@@ -1742,7 +1770,7 @@ async function importInventory(res, mode){
     if(m.color && r[m.color]) a.color = String(r[m.color]).trim();
     if(m.gender && r[m.gender]) a.gender = normGender(r[m.gender]);
     if(m.category && r[m.category]){
-      const cn = norm(r[m.category]);
+      const cn = norm(r[m.category]); a.catSource = ["app","apparel","ropa","textil","textiles","apparal","eq","equipment"].includes(cn) ? "guess" : "excel";
       // generic divisions (APP / Apparel / Ropa) → work out tops/bottoms/jackets/hoodies from the product name
       a.category = ["app","apparel","ropa","textil","textiles","apparal"].includes(cn) ? (/(hood|sudadera|fleece|crew|sweat)/i.test(a.name)?"hoodies":/(jacket|chamarra|chaqueta|vest|chaleco|windrunner|parka|coat|anorak)/i.test(a.name)?"jackets":/(pant|short|jogger|legging|tight|pantal|skirt|falda)/i.test(a.name)?"bottoms":"tops") : normCat(r[m.category]);
     } else if(!a.category && a.name){ const g=normCat(a.name); if(g!=="accessories") a.category=g; }
@@ -1761,7 +1789,8 @@ async function importInventory(res, mode){
   for(const id of ids){
     const a=agg[id], prev=S.products[id]||{};
     const gd0=a.gender||prev.gender||normGender(a.name); const cat0=a.category||prev.category||normCat(a.name); const toCm = cat0==='footwear' && gd0!=='kids';
-    const doc={gender:gd0, sku:a.sku, name:a.name||prev.name||a.sku, color:a.color||prev.color||"", category:a.category||prev.category||normCat(a.name), sizes:(toCm?convertSizesToCm(a.sizes,gd0):a.sizes), sizeUnit:(toCm?"cm":(prev.sizeUnit||null)), imageId:prev.imageId||null, updatedAt:now()};
+    const catSrc = a.category ? (a.catSource||"guess") : (prev.catSource||"guess");
+    const doc={catSource:catSrc, gender:gd0, sku:a.sku, name:a.name||prev.name||a.sku, color:a.color||prev.color||"", category:a.category||prev.category||normCat(a.name), sizes:(toCm?convertSizesToCm(a.sizes,gd0):a.sizes), sizeUnit:(toCm?"cm":(prev.sizeUnit||null)), imageId:prev.imageId||null, updatedAt:now()};
     await w(()=>pDoc(id).set(doc),"import"); S.busy.done++; if(S.busy.done%5===0) render();
   }
   for(const id of toDelete){ await w(()=>pDoc(id).delete()); S.busy.done++; }
