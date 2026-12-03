@@ -49,3 +49,4 @@ create policy "waivers staff read"   on storage.objects for select to authentica
 create policy "waivers staff insert" on storage.objects for insert to authenticated with check (bucket_id = 'waivers');
 create policy "waivers staff update" on storage.objects for update to authenticated using (bucket_id = 'waivers');
 create policy "waivers staff delete" on storage.objects for delete to authenticated using (bucket_id = 'waivers');
+

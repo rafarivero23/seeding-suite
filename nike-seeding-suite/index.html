@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/morphdom@2.7.4/dist/morphdom-umd.min.js"></script>
 <style>
 :root{
   --black:#111;--ink:#111;--ink2:#4a4a4a;--mute:#8a8a8a;--line:#e3e3e3;--line2:#cfcfcf;
@@ -664,6 +665,22 @@ const sortedProducts = () => Object.values(S.products).sort((a,b)=> CATS.indexOf
 const sortedGuests = () => Object.values(S.guests).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
 
 /* ============ Render core ============ */
+// Update the page in place instead of rebuilding it: unchanged parts (product photos, logo, lists) are left alone,
+// so live updates from other devices don't make the screen flash.
+function patchHTML(container, html, keepInputs){
+  if(container.__html===html) return;               // nothing changed → don't touch the DOM at all
+  const first = !container.firstChild;
+  container.__html = html;
+  if(window.morphdom && !first){
+    const tmp = container.cloneNode(false); tmp.innerHTML = html;
+    window.morphdom(container, tmp, {childrenOnly:true, onBeforeElUpdated:(from,to)=>{
+      if(from.isEqualNode(to)) return false;
+      if(from.tagName==="CANVAS") return false;      // signature pad
+      if(/^(INPUT|TEXTAREA|SELECT)$/.test(from.tagName) && from.type!=="file" && (from===document.activeElement || (keepInputs && from.type!=="checkbox"))) return false;
+      return true;
+    }});
+  } else container.innerHTML = html;
+}
 let renderQueued=false, pendingRender=false;
 function render(){ if(renderQueued) return; renderQueued=true; requestAnimationFrame(()=>{ renderQueued=false; doRender(); }); }
 function isEditing(){ const a=document.activeElement; return a && a.closest && a.closest("#app,#modal-root") && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !a.dataset.live; }
@@ -674,7 +691,7 @@ function doRender(){
   try{ if(a && a.selectionStart!=null) sel=[a.selectionStart,a.selectionEnd]; }catch(e){}
   const scrolls = {}; document.querySelectorAll("[data-scroll]").forEach(el=>scrolls[el.dataset.scroll]=el.scrollTop);
   document.title = (S.config.eventName||"Nike Seeding Suite");
-  $("#app").innerHTML = topBar() + viewHTML();
+  patchHTML($("#app"), topBar() + viewHTML(), false);
   renderModal();
   document.querySelectorAll("[data-scroll]").forEach(el=>{ if(scrolls[el.dataset.scroll]!=null) el.scrollTop=scrolls[el.dataset.scroll]; });
   if(focusId){ const el=document.getElementById(focusId); if(el){ el.focus(); if(sel) try{el.setSelectionRange(sel[0],sel[1]);}catch(e){} } }
@@ -1411,7 +1428,7 @@ function openModal(m){ S.modal=m; renderModal(); }
 function closeModal(){ S.modal=null; renderModal(); }
 function renderModal(force){
   const root = $("#modal-root"); const m = S.modal;
-  if(!m){ root.innerHTML=""; root.dataset.key=""; return; }
+  if(!m){ root.innerHTML=""; root.__html=""; root.dataset.key=""; return; }
   if(!force && m.type==="ci" && (m.step==="waiver"||m.step==="id") && root.firstChild) return;
   // keep modal content stable while typing
   if(!force && root.firstChild && root.contains(document.activeElement) && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
@@ -1426,10 +1443,11 @@ function renderModal(force){
   else if(m.type==="waiverView"){ inner = waiverViewHTML(m); }
   else if(m.type==="homeDel"){ inner = homeDelHTML(m); }
   else if(m.type==="result"){ narrow=true; inner='<div class="mbody"><h3 style="margin-bottom:12px">'+esc(m.title)+'</h3><div class="small" style="white-space:pre-wrap;max-height:50vh;overflow:auto">'+esc(m.text)+'</div><div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn sm" data-act="closeModal">OK</button></div></div>'; }
-  if(!inner){ S.modal=null; root.innerHTML=""; return; }
+  if(!inner){ S.modal=null; root.innerHTML=""; root.__html=""; return; }
   const keep={}; root.querySelectorAll("input[id],select[id],textarea[id]").forEach(el=>{ keep[el.id]= el.type==="checkbox"?el.checked:el.value; });
   const sameModal = root.dataset.key===(m.type+":"+(m.id||"")); root.dataset.key=m.type+":"+(m.id||"");
-  root.innerHTML = '<div class="scrim" data-act="scrim"><div class="modal '+(narrow?"narrow":"")+'" role="dialog"><button class="x" data-act="closeModal" aria-label="Close">×</button>'+inner+'</div></div>';
+  const mhtml = '<div class="scrim" data-act="scrim"><div class="modal '+(narrow?"narrow":"")+'" role="dialog"><button class="x" data-act="closeModal" aria-label="Close">×</button>'+inner+'</div></div>';
+  if(sameModal && m.type!=="ci") patchHTML(root, mhtml, true); else { root.__html = mhtml; root.innerHTML = mhtml; }
   if(sameModal) Object.keys(keep).forEach(id=>{ const el=document.getElementById(id); if(el && el.type!=="file"){ if(el.type==="checkbox") el.checked=keep[id]; else el.value=keep[id]; } });
   if(m.type==="pin") setTimeout(()=>{ const i=$("#pin-in"); i&&i.focus(); },30);
 }
